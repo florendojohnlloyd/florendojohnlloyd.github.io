@@ -57,6 +57,7 @@
 <main id="main">
 
 <!-- ================= HERO ================= -->
+<div class="scene-hero">
 <section class="hero" id="hero" aria-label="Intro">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".33 .62 .12 0 .02  .08 .16 .03 0 0  .1 .19 .04 0 .01  0 0 0 1 0"/></filter></svg>
   <img id="photo" src="assets/portrait-glow.jpg" alt="" aria-hidden="true" width="820" height="950">
@@ -73,9 +74,12 @@
   <span class="hint" aria-hidden="true">Click the face to scatter it</span>
   <a class="cue" href="#about"><span class="cue__line" aria-hidden="true"><i></i></span>Scroll to explore</a>
   <div class="grain" aria-hidden="true"></div>
+  <div class="iris" aria-hidden="true"></div>
 </section>
+</div>
 
 <!-- ================= ABOUT ================= -->
+<div class="panel panel--about">
 <section class="sec about" id="about" aria-labelledby="about-title">
   <p class="kicker"><span>01</span>About</p>
   <div class="about__grid">
@@ -98,10 +102,21 @@
   </dl>
 </section>
 
+</div>
+
 <!-- ================= FLAGSHIP ================= -->
+<div class="panel">
 <section class="sec systems" id="systems" aria-labelledby="systems-title">
   <p class="kicker"><span>02</span>Featured systems</p>
   <h2 class="split big" id="systems-title">Systems I've built, <em>biggest first.</em></h2>
+
+  <div class="zoom" data-zoom aria-hidden="true">
+    <div class="zoom__pin">
+      <div class="zoom__media"><img src="assets/gym-floor.jpg" width="893" height="508" alt="" decoding="async"><i class="zoom__shade"></i></div>
+      <div class="zoom__title"><span class="zoom__k"><i></i>Flagship &middot; live at real gym branches</span><b>Fitness <em>Exclusive</em></b></div>
+      <p class="zoom__cap"><span>Gym &amp; Sports Management System</span><span>RFID &middot; Face ID &middot; Turnstiles &middot; Cloud</span></p>
+    </div>
+  </div>
 
   <article class="flag" aria-labelledby="fe-title">
     <div class="flag__head">
@@ -230,8 +245,18 @@
   </article>
 </section>
 
+</div>
+
 <!-- ================= LIGACONTROL ================= -->
+<div class="panel">
 <section class="sec liga" id="liga" aria-labelledby="liga-title">
+  <div class="zoom zoom--liga" data-zoom aria-hidden="true">
+    <div class="zoom__pin">
+      <div class="zoom__media"><img src="assets/liga-tv.jpg" width="1400" height="788" alt="" decoding="async"><i class="zoom__shade"></i></div>
+      <div class="zoom__title"><span class="zoom__k"><i></i>03 &middot; Featured system</span><b>Liga<em>Control</em></b></div>
+      <p class="zoom__cap"><span>Multi-sport scoreboard</span><span>TV &middot; Stats &middot; Season &middot; Broadcast</span></p>
+    </div>
+  </div>
   <p class="kicker"><span>03</span>Featured system</p>
   <div class="liga__head">
     <div>
@@ -285,7 +310,10 @@
   </div>
 </section>
 
+</div>
+
 <!-- ================= MORE WORK ================= -->
+<div class="panel">
 <section class="sec more" id="more" aria-labelledby="more-title">
   <p class="kicker"><span>04</span>More systems</p>
   <h2 class="split big" id="more-title">Apps for teams, <em>signatures and events.</em></h2>
@@ -376,7 +404,10 @@
   </div>
 </section>
 
+</div>
+
 <!-- ================= EARLIER ================= -->
+<div class="panel">
 <section class="sec earlier" id="earlier" aria-labelledby="earlier-title">
   <p class="kicker"><span>05</span>Earlier projects</p>
   <h2 class="split big" id="earlier-title">Where it <em>started.</em></h2>
@@ -402,7 +433,10 @@
   </div>
 </section>
 
+</div>
+
 <!-- ================= STACK ================= -->
+<div class="panel">
 <section class="sec stack" id="stack" aria-labelledby="stack-title">
   <p class="kicker"><span>06</span>Skills &amp; stack</p>
   <h2 class="split big" id="stack-title">The tools I <em>ship with.</em></h2>
@@ -415,7 +449,10 @@
   </div>
 </section>
 
+</div>
+
 <!-- ================= CONTACT ================= -->
+<div class="panel panel--contact">
 <section class="sec contact" id="contact" aria-labelledby="contact-title">
   <p class="kicker"><span>07</span>Contact</p>
   <h2 class="split huge" id="contact-title">Have a system that needs to <em>work in the real world?</em></h2>
@@ -426,6 +463,7 @@
     <button class="btn g js-print" type="button">Print resume</button>
   </div>
 </section>
+</div>
 </main>
 
 <footer class="footer">

@@ -1,7 +1,10 @@
 /* Particle face: dots fly in and assemble into JALOY's portrait, joined by a fixed triangulated mesh,
    and the real photo briefly glows in behind the mesh once the face is formed.
    ?t=done jumps straight to the formed state (harmless; used for static screenshots).
-   The loop pauses when the tab is hidden or the hero is off-screen. */
+   The loop pauses when the tab is hidden, the hero is off-screen or the camera has flown through.
+   window.JaloyFace.setZoom(0..1) (called by main.js while the hero is pinned) flies the camera into the
+   face: every dot is scaled out from a point between the eyes, each at its own depth, so they stream
+   past the viewer, grow into soft bokeh and fade. */
 (function () {
   'use strict';
   var canvas = document.getElementById('face');
@@ -23,7 +26,7 @@
   var clockStart = performance.now();
   var mouse = { x: -9999, y: -9999, on: false };
   var pulses = [], nextPulse = 0;
-  var scrollK = 0;
+  var zoom = 0, ZMAX = 26;                         // camera zoom 0..1 and the scale reached at 1
   var formedAt = 3.9;                              // seconds until the face is complete
   var photoA = 0, photoTarget = 0, revealDone = false, hoverFace = false;
 
@@ -203,10 +206,6 @@
       photo.style.width = box.w + 'px'; photo.style.height = box.h + 'px';
     }
     pts.forEach(function (p) { p.hx = box.x + p.u * box.w; p.hy = box.y + p.v * box.h; });
-    pts.forEach(function (p) {
-      var a = Math.random() * TAU, d = rnd(.35, 1) * Math.max(W, H) * .6;
-      p.ex = p.hx + Math.cos(a) * d; p.ey = p.hy + Math.sin(a) * d - H * .2;
-    });
     buildTrails();
   }
 
@@ -256,7 +255,7 @@
         ss: -1, sd: 0, sx: 0, sy: 0,
         size: 0.8 + s.imp * 1.1 + (s.lum * 0.5),
         tw: Math.random() < .14 ? rnd(1.2, 3.2) : 0, ph: rnd(0, TAU),
-        hub: false,
+        hub: false, dep: rnd(.72, 1.32), zs: 1,
         fade: clamp((1 - s.v) / 0.25, 0, 1) * clamp(Math.min(s.u, 1 - s.u) / 0.14, 0, 1) * (s.v > 0.62 ? 0.8 : 1)
       };
     });
@@ -324,7 +323,11 @@
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
 
-    var sc = REDUCED ? 0 : scrollK, sce = sc * sc;
+    // camera fly-through: scale every point out from a focus between the eyes, which drifts to screen centre
+    var zp = REDUCED ? 0 : zoom, ez = Math.pow(zp, 1.7), zs = Math.pow(ZMAX, ez);
+    var zfx = box.x + box.w * 0.5, zfy = box.y + box.h * 0.31, zc = easeOut(clamp(zp * 1.5, 0, 1));
+    var ztx = zfx + (W * 0.5 - zfx) * zc, zty = zfy + (H * 0.46 - zfy) * zc;
+    var fade = 1 - clamp((zp - 0.42) / 0.5, 0, 1); fade = fade * fade * (3 - 2 * fade);
     var breathe = 1 + Math.sin(t * 0.9) * 0.006, bcx = box.x + box.w / 2, bcy = box.y + box.h * 0.4;
     var formSum = 0;
 
@@ -347,11 +350,11 @@
         p.ox += p.vx * dt; p.oy += p.vy * dt;
         x += p.ox; y += p.oy;
       }
-      if (sce > 0) { x += (p.ex - x) * sce; y += (p.ey - y) * sce; }
+      if (zp > 0) { var si = Math.pow(ZMAX, ez * p.dep); x = ztx + (x - zfx) * si; y = zty + (y - zfy) * si; p.zs = si; }
+      else p.zs = 1;
       p.x = x; p.y = y;
     }
     var formed = pts.length ? formSum / pts.length : 1;
-    var fade = 1 - sc;
 
     // trails follow the formation
     for (i = 0; i < trails.length; i++) {
@@ -360,6 +363,7 @@
       tr.cx = tr.x + (tr.hx - tr.x) * k2 + (REDUCED ? 0 : Math.sin(t * .6 + i) * 1.5);
       tr.cy = tr.y + (tr.hy - tr.y) * k2 + (REDUCED ? 0 : Math.cos(t * .5 + i) * 1.5);
       tr.k = k2;
+      if (zp > 0) { tr.cx = ztx + (tr.cx - zfx) * zs; tr.cy = zty + (tr.cy - zfy) * zs; }
     }
 
     // mesh lines, batched by alpha
@@ -367,7 +371,7 @@
     for (i = 0; i < edges.length; i++) {
       var e = edges[i], A = pts[e.a], B = pts[e.b];
       var kk = Math.min(A.k, B.k); if (kk < 0.55) continue;
-      var lx = A.x - B.x, ly = A.y - B.y, len = Math.sqrt(lx * lx + ly * ly);
+      var lx = A.x - B.x, ly = A.y - B.y, len = Math.sqrt(lx * lx + ly * ly) / zs;
       var al = Math.pow((kk - 0.55) / 0.45, 2) * clamp(1 - len / 70, 0, 1) * (0.35 + 0.65 * Math.max(A.lum, B.lum)) * fade;
       al *= Math.min(A.fade, B.fade);
       if (al <= 0.01) continue;
@@ -421,7 +425,7 @@
     }
 
     // pulses travelling along the mesh
-    if (!REDUCED && formed > 0.99 && fade > 0.5) {
+    if (!REDUCED && formed > 0.99 && zp < 0.02) {
       if (t > nextPulse && pulses.length < 7 && edges.length) {
         var startI = (Math.random() * pts.length) | 0;
         pulses.push({ node: startI, edge: -1, to: startI, k: 1, hops: 4 + (Math.random() * 6 | 0), speed: rnd(2.2, 3.6), prev: -1 });
@@ -456,13 +460,17 @@
       glow *= p.fade;
       var sz = (p.hub ? 16 : 7 + p.size * 2.6) * szK;
       if (p.k < 1) { sz *= 0.8 + 0.2 * p.k; glow = glow * (0.55 + 0.45 * p.k); }
-      ctx.globalAlpha = clamp(glow * fade + (p.hub ? 0.15 : 0), 0, 1);
+      if (p.zs > 1) {                               // closer dots grow into soft bokeh; skip the ones that left the frame
+        sz *= Math.min(5, 1 + (p.zs - 1) * 0.075);
+        if (p.x < -sz || p.y < -sz || p.x > W + sz || p.y > H + sz) continue;
+      }
+      ctx.globalAlpha = clamp((glow + (p.hub ? 0.15 : 0)) * fade, 0, 1);
       ctx.drawImage(p.hub ? SPR_HUB : SPR, p.x - sz / 2, p.y - sz / 2, sz, sz);
     }
     for (i = 0; i < trails.length; i++) {
       tr = trails[i]; if (tr.k < 0.05) continue;
       ctx.globalAlpha = 0.7 * (1 - tr.f * 0.8) * tr.k * fade;
-      var s2 = 6 + (1 - tr.f) * 3; ctx.drawImage(SPR, tr.cx - s2 / 2, tr.cy - s2 / 2, s2, s2);
+      var s2 = (6 + (1 - tr.f) * 3) * Math.min(4, 1 + (zs - 1) * 0.075); ctx.drawImage(SPR, tr.cx - s2 / 2, tr.cy - s2 / 2, s2, s2);
     }
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
@@ -478,6 +486,10 @@
       }
       photoA += (photoTarget - photoA) * 0.035;
       photo.style.opacity = (photoA * fade).toFixed(3);
+      if (zp > 0) {
+        photo.style.transformOrigin = (zfx - box.x).toFixed(1) + 'px ' + (zfy - box.y).toFixed(1) + 'px';
+        photo.style.transform = 'translate(' + (ztx - zfx).toFixed(1) + 'px,' + (zty - zfy).toFixed(1) + 'px) scale(' + zs.toFixed(3) + ')';
+      } else if (photo.style.transform) photo.style.transform = '';
     }
 
     document.body.classList.toggle('formed', formed > 0.99);
@@ -485,7 +497,7 @@
   // run only while the hero can be seen and the tab is visible
   var running = false, heroVisible = true;
   function loop() {
-    if (!(heroVisible && !document.hidden)) { running = false; return; }
+    if (!(heroVisible && !document.hidden) || zoom >= 0.999) { running = false; if (zoom >= 0.999) frame(); return; }
     frame(); requestAnimationFrame(loop);
   }
   function wake() { if (!running && heroVisible && !document.hidden && pts.length && !REDUCED) { running = true; requestAnimationFrame(loop); } }
@@ -510,15 +522,22 @@
       if (e.target.closest('a,button')) return;
       var r = canvas.getBoundingClientRect(); scatter(e.clientX - r.left, e.clientY - r.top);
     });
-    function onScroll() { scrollK = clamp(window.scrollY / (H * 0.85), 0, 1); }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { heroVisible = en[en.length - 1].isIntersecting; wake(); }).observe(hero);
     }
     document.addEventListener('visibilitychange', wake);
     wake();
   }
+  window.JaloyFace = {
+    setZoom: function (z) {
+      z = clamp(+z || 0, 0, 1);
+      if (Math.abs(z - zoom) < 1e-4) return;
+      zoom = z;
+      if (REDUCED || !pts.length) return;
+      if (running) return;
+      if (zoom < 0.999) wake(); else frame();       // one last frame clears the canvas once flown through
+    }
+  };
   var resizeT;
   function relayout() {
     if (!pts.length) return;
