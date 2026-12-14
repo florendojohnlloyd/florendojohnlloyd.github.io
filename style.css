@@ -37,7 +37,7 @@ em{font-style:normal}
 .nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;
   padding:20px var(--gut);transition:padding .5s var(--ease),background .5s,border-color .5s;border-bottom:1px solid transparent}
 .nav.scrolled{padding-top:12px;padding-bottom:12px;background:rgba(8,1,4,.9);border-color:var(--line)}
-.brand{font-weight:800;letter-spacing:.22em;font-size:13px}
+.brand{font-weight:800;letter-spacing:.16em;font-size:13px;white-space:nowrap}
 .brand i{font-style:normal;color:var(--red)}
 .nav__links{display:flex;gap:4px}
 .nav__links a{position:relative;padding:8px 14px;font-size:13px;font-weight:600;color:var(--mute);border-radius:99px;transition:color .3s}
