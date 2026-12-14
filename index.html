@@ -1,546 +1,474 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>John Lloyd Florendo (JALOY) | Application Developer</title>
-  <meta name="description" content="John Lloyd Florendo (JALOY), an application developer in the Philippines. Backend-focused full-stack systems that connect to real hardware: RFID, turnstiles, face terminals, relays and LED scoreboards.">
-  <meta name="theme-color" content="#07080b">
-  <meta property="og:title" content="John Lloyd Florendo | Application Developer">
-  <meta property="og:description" content="Backend-focused full-stack developer building hardware-integrated systems.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/portrait.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080b'/%3E%3Cpath d='M22 16h20v6h-7v18a10 10 0 0 1-17 7l4-5a4 4 0 0 0 7-2V22h-7z' fill='%23c6f432'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/portrait.jpg">
-  <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>John Lloyd Florendo (JALOY) | Application Developer</title>
+<meta name="description" content="John Lloyd Florendo (JALOY), an application developer in the Philippines. Backend-focused full-stack systems that connect to real hardware: RFID, turnstiles, face terminals, relays and LED scoreboards.">
+<meta name="theme-color" content="#050102">
+<meta property="og:title" content="John Lloyd Florendo | Application Developer">
+<meta property="og:description" content="Backend-focused full-stack developer building hardware-integrated systems.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050102'/%3E%3Cpath d='M22 16h20v6h-7v18a10 10 0 0 1-17 7l4-5a4 4 0 0 0 7-2V22h-7z' fill='%23ff4d6d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav" id="top">
-    <div class="nav__inner wrap">
-      <a class="brand" href="#hero" aria-label="JALOY, back to top">
-        <span class="brand__mark" aria-hidden="true">J</span>
-        <span class="brand__text">JALOY</span>
-      </a>
-      <nav class="nav__links" id="nav-links" aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#systems">Systems</a>
-        <a href="#earlier">Earlier work</a>
-        <a href="#stack">Stack</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="nav__actions">
-        <button class="btn btn--ghost btn--sm js-print" type="button">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M7 14h10v7H7z"/></svg>
-          Resume
-        </button>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-          <span></span><span></span>
-        </button>
+<div class="ground" aria-hidden="true"></div>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="brand" href="#hero" aria-label="JALOY, back to top">JALO<i>Y</i></a>
+  <nav class="nav__links" id="nav-links" aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#systems">Systems</a>
+    <a href="#earlier">Earlier work</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav__end">
+    <button class="pill js-print" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M7 14h10v7H7z"/></svg>
+      Resume
+    </button>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Section index">
+  <div class="rail__track" aria-hidden="true"><i></i></div>
+  <a href="#hero"><b>00</b><span>Intro</span></a>
+  <a href="#about"><b>01</b><span>About</span></a>
+  <a href="#systems"><b>02</b><span>Systems</span></a>
+  <a href="#liga"><b>03</b><span>LigaControl</span></a>
+  <a href="#more"><b>04</b><span>More work</span></a>
+  <a href="#earlier"><b>05</b><span>Earlier</span></a>
+  <a href="#stack"><b>06</b><span>Stack</span></a>
+  <a href="#contact"><b>07</b><span>Contact</span></a>
+</nav>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero" aria-label="Intro">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".33 .62 .12 0 .02  .08 .16 .03 0 0  .1 .19 .04 0 .01  0 0 0 1 0"/></filter></svg>
+  <img id="photo" src="assets/portrait-glow.jpg" alt="" aria-hidden="true" width="820" height="950">
+  <canvas id="face" role="img" aria-label="A portrait of John Lloyd Florendo drawn as a glowing red particle network"></canvas>
+  <div class="copy">
+    <div class="eb">Application Developer &middot; Philippines</div>
+    <h1><span>John Lloyd</span><span>Florendo</span></h1>
+    <p class="tag">Backend systems that open <em>real doors.</em></p>
+    <div class="btns">
+      <a class="btn r" href="#systems">See the work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn g" href="mailto:florendojohnlloyd@gmail.com">florendojohnlloyd@gmail.com</a>
+    </div>
+  </div>
+  <span class="hint" aria-hidden="true">Click the face to scatter it</span>
+  <a class="cue" href="#about"><span class="cue__line" aria-hidden="true"><i></i></span>Scroll to explore</a>
+  <div class="grain" aria-hidden="true"></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="sec about" id="about" aria-labelledby="about-title">
+  <p class="kicker"><span>01</span>About</p>
+  <div class="about__grid">
+    <h2 class="split big" id="about-title">Software that has to <em>work at the door,</em> not just on the screen.</h2>
+    <div class="about__body">
+      <p class="rise">I'm <strong>JALOY</strong>, a full-stack application developer with a strong backend focus: APIs, databases and the server logic that holds a business together. On the front end I build admin consoles, kiosks, mobile apps and PWAs.</p>
+      <p class="rise">A lot of my work leaves the browser. I connect systems to physical devices: RFID readers and anti-passback turnstiles, face recognition terminals, door controllers on ESP32, USB relays for buzzers and sirens, and LED scoreboard panels. When the network drops, the system keeps working.</p>
+    </div>
+  </div>
+  <ul class="pillars" role="list">
+    <li class="rise"><span class="pillars__n">A</span><b>Backend &amp; data</b><span>REST APIs, SQLite / MySQL / SQL Server, sync, backups, audit logs</span></li>
+    <li class="rise"><span class="pillars__n">B</span><b>Hardware integration</b><span>RFID, turnstiles, face terminals, relays, ESP32, LED panels</span></li>
+    <li class="rise"><span class="pillars__n">C</span><b>Apps &amp; interfaces</b><span>Admin consoles, kiosks, PWAs, Electron and React Native apps</span></li>
+  </ul>
+  <dl class="stats" aria-label="Portfolio at a glance">
+    <div class="rise"><dt>Featured systems</dt><dd data-count="6">6</dd></div>
+    <div class="rise"><dt>Apps in the gym platform</dt><dd data-count="6">6</dd></div>
+    <div class="rise"><dt>Access device brands integrated</dt><dd data-count="4">4</dd></div>
+    <div class="rise"><dt>Earlier projects</dt><dd data-count="4">4</dd></div>
+  </dl>
+</section>
+
+<!-- ================= FLAGSHIP ================= -->
+<section class="sec systems" id="systems" aria-labelledby="systems-title">
+  <p class="kicker"><span>02</span>Featured systems</p>
+  <h2 class="split big" id="systems-title">Systems I've built, <em>biggest first.</em></h2>
+
+  <article class="flag" aria-labelledby="fe-title">
+    <div class="flag__head">
+      <div class="flag__intro">
+        <p class="status rise"><span class="live"><i></i>Live</span>Flagship &middot; running at real gym branches</p>
+        <h3 class="split flag__title" id="fe-title">Fitness Exclusive <span class="flag__sub">Gym &amp; Sports Management System</span></h3>
+        <p class="rise">A multi-branch system for a gym and sports facility. It runs the front desk, the gates, the courts and the money: RFID and Face ID entry with anti-passback, court bookings and day passes, classes, POS with receipts, online registration with payments, and a cloud portal that keeps every branch in sync. If the internet goes down, each branch keeps running offline.</p>
+        <ul class="chips" role="list" aria-label="Tech stack">
+          <li>PowerShell server</li><li>SQLite</li><li>HTML / CSS / JS</li><li>Cloudflare Workers</li><li>Arduino C++ (ESP32)</li><li>Python</li>
+        </ul>
+        <p class="links rise"><a class="link" href="https://github.com/florendojohnlloyd/jaloy-fitness-system" target="_blank" rel="noopener">Public Node.js edition on GitHub<span class="sr-only"> (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+      </div>
+
+      <div class="gate rise" role="img" aria-label="Illustration of the gate monitor: a live feed of card, face and QR entries with granted and denied results">
+        <div class="gate__bar"><span>Gate monitor</span><span class="gate__pill"><i></i>4 devices online</span></div>
+        <ul class="gate__feed">
+          <li class="ok"><span class="ic">RFID</span><span class="who">Card &bull;&bull;&bull;&bull; 4F2A<small>Turnstile 1 &middot; time in</small></span><span class="res">Granted</span></li>
+          <li class="ok"><span class="ic">FACE</span><span class="who">Face match<small>Lobby terminal &middot; time in</small></span><span class="res">Granted</span></li>
+          <li class="ok"><span class="ic">QR</span><span class="who">Court group pass<small>Turnstile 2 &middot; counted entry</small></span><span class="res">Granted</span></li>
+          <li class="warn"><span class="ic">RFID</span><span class="who">Card &bull;&bull;&bull;&bull; 4F2A<small>Tapped again &middot; anti-passback</small></span><span class="res">Held</span></li>
+          <li class="no"><span class="ic">RFID</span><span class="who">Card &bull;&bull;&bull;&bull; 91C0<small>Plan expired</small></span><span class="res">Denied</span></li>
+        </ul>
+        <div class="gate__flow" aria-hidden="true"><span>Devices</span><i></i><span class="hi">Branch server</span><i></i><span>Cloud portal</span></div>
       </div>
     </div>
+
+    <div class="flag__photos">
+      <figure class="photo clip"><div class="photo__in" data-speed=".08"><img src="assets/gym-floor.jpg" width="893" height="508" loading="lazy" alt="Fitness Exclusive gym floor with treadmills and weight machines"></div><figcaption>The gym floor</figcaption></figure>
+      <figure class="photo clip"><div class="photo__in" data-speed=".14"><img src="assets/gym-court.jpg" width="893" height="505" loading="lazy" alt="Fitness Exclusive indoor multi-sports court with a wooden floor"></div><figcaption>Multi-sports courts</figcaption></figure>
+    </div>
+
+    <h4 class="sub split">What it does</h4>
+    <ul class="caps" role="list" aria-label="What the system does">
+      <li class="rise"><span>01</span><b>Gate access</b>RFID and Face ID entry with anti-passback</li>
+      <li class="rise"><span>02</span><b>Devices</b>FCARD turnstiles, Hikvision face terminals, Anviz door terminals, ESP32 RFID / relay doors</li>
+      <li class="rise"><span>03</span><b>Front desk</b>Members, renewals, POS and receipts, classes, day passes</li>
+      <li class="rise"><span>04</span><b>Courts</b>Court bookings and counted QR passes for players and spectators</li>
+      <li class="rise"><span>05</span><b>Cloud</b>Multi-branch sync, encrypted backups, audit log</li>
+      <li class="rise"><span>06</span><b>Resilience</b>Offline fallback: each branch keeps working without internet</li>
+    </ul>
+
+    <h4 class="sub split">The platform: six apps and portals</h4>
+    <div class="apps">
+      <article class="app app--portal rise" aria-labelledby="app-portal">
+        <div class="mock mp" aria-hidden="true">
+          <div class="mp__side"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="mp__main">
+            <div class="mp__top"><b>Overview</b><em>All branches</em></div>
+            <div class="mp__kpis"><span><small>Check-ins</small><i style="--w:70%"></i></span><span><small>Payments</small><i style="--w:55%"></i></span><span><small>Registrations</small><i style="--w:38%"></i></span></div>
+            <div class="mp__chart"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:66%"></i><i style="--h:90%"></i><i style="--h:72%"></i><i style="--h:58%"></i><i style="--h:84%"></i><i style="--h:68%"></i></div>
+            <div class="mp__alert"><i></i>At-risk members &middot; reminders</div>
+          </div>
+        </div>
+        <div class="app__body">
+          <p class="app__tag">Cloudflare Workers &middot; PWA</p>
+          <h5 id="app-portal">Cloud Admin Portal</h5>
+          <p>One portal for every branch: overview dashboard, members, payments, reports, registrations, branches, passes, backups and user accounts. At-risk member alerts and reminders, dark and light theme, installable on iPhone and Android.</p>
+        </div>
+      </article>
+
+      <article class="app app--reg rise" aria-labelledby="app-reg">
+        <div class="mock mr" aria-hidden="true">
+          <div class="mr__card"><b>Join online</b><i></i><i></i><i class="s"></i>
+            <div class="mr__pay"><span class="on">PayMongo</span><span>GCash</span></div><span class="mr__btn">Submit</span></div>
+          <div class="mr__mail">Email sent</div>
+        </div>
+        <div class="app__body">
+          <p class="app__tag">Cloudflare &middot; PayMongo &middot; Brevo</p>
+          <h5 id="app-reg">Online Registration Website</h5>
+          <p>Members sign up online and pay by PayMongo or manual GCash with a reference number and screenshot. Brevo sends the emails; cashiers approve in their own tab.</p>
+        </div>
+      </article>
+
+      <article class="app rise" aria-labelledby="app-member">
+        <div class="mock mph" aria-hidden="true">
+          <div class="ph"><div class="ph__notch"></div><div class="ph__card"><small>Membership</small><b>Active</b><i></i></div><div class="qr"></div><div class="ph__row"><span></span><span></span></div></div>
+        </div>
+        <div class="app__body">
+          <p class="app__tag">PWA</p>
+          <h5 id="app-member">Member PWA</h5>
+          <p>Members check their membership and passes on their phone, installed from the browser.</p>
+        </div>
+      </article>
+
+      <article class="app rise" aria-labelledby="app-kiosk">
+        <div class="mock mk" aria-hidden="true">
+          <div class="mk__screen"><div class="mk__ring"><i></i></div><b>Tap your card</b><small>or look at the camera &middot; scan your QR pass</small></div>
+        </div>
+        <div class="app__body">
+          <p class="app__tag">Touch kiosk</p>
+          <h5 id="app-kiosk">Self Check-in Kiosk</h5>
+          <p>Members tap a card or use their face; visitors scan QR passes. The result shows on screen right away.</p>
+        </div>
+      </article>
+
+      <article class="app rise" aria-labelledby="app-console">
+        <div class="mock mc" aria-hidden="true">
+          <div class="mc__tabs"><span class="on">Members</span><span>Payments</span><span>Bookings</span><span>Reports</span><span>Devices</span></div>
+          <div class="mc__rows"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="app__body">
+          <p class="app__tag">Gym PC app</p>
+          <h5 id="app-console">Staff Admin Console</h5>
+          <p>The front-desk app on the gym PC: members, payments, bookings, reports and device setup.</p>
+        </div>
+      </article>
+
+      <article class="app app--court rise" aria-labelledby="app-court">
+        <div class="mock mt" aria-hidden="true">
+          <div class="mt__ticket"><div class="qr"></div><div class="mt__info"><small>Court pass</small><b>Players + spectators</b><span class="mt__count"><i></i></span><small>One QR, counted entries</small></div></div>
+        </div>
+        <div class="app__body">
+          <p class="app__tag">Turnstile &middot; face terminal</p>
+          <h5 id="app-court">Court Booking QR Passes</h5>
+          <p>One counted QR for a whole booking, players and spectators, accepted at the turnstile and the face terminal.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="flows">
+      <p class="flows__title rise">System flow charts</p>
+      <a class="flow rise" href="assets/flow-front-desk.jpg" target="_blank" rel="noopener"><span class="flow__img"><img src="assets/flow-front-desk.jpg" loading="lazy" width="1100" height="1311" alt=""></span><span>Front desk<span class="sr-only"> flow chart (opens in a new tab)</span></span></a>
+      <a class="flow rise" href="assets/flow-tickets.jpg" target="_blank" rel="noopener"><span class="flow__img"><img src="assets/flow-tickets.jpg" loading="lazy" width="1000" height="1500" alt=""></span><span>Court tickets<span class="sr-only"> flow chart (opens in a new tab)</span></span></a>
+      <a class="flow rise" href="assets/flow-registration.jpg" target="_blank" rel="noopener"><span class="flow__img"><img src="assets/flow-registration.jpg" loading="lazy" width="1000" height="1805" alt=""></span><span>Registration<span class="sr-only"> and payment flow chart (opens in a new tab)</span></span></a>
+    </div>
+  </article>
+</section>
+
+<!-- ================= LIGACONTROL ================= -->
+<section class="sec liga" id="liga" aria-labelledby="liga-title">
+  <p class="kicker"><span>03</span>Featured system</p>
+  <div class="liga__head">
+    <div>
+      <p class="status rise"><span class="ver">v1.0.2</span>Electron &middot; React &middot; TypeScript</p>
+      <h3 class="split flag__title" id="liga-title">LigaControl <span class="flag__sub">Multi-sport scoreboard</span></h3>
+    </div>
+    <div class="liga__lead">
+      <p class="rise">A game-day system for leagues, in Fitness Exclusive branding. It opens on a cinematic 3D &ldquo;GAME DAY READY&rdquo; login with a three.js ball, runs the TV scoreboard on one monitor and one-tap player stats on the other, and handles the whole season around the game.</p>
+      <ul class="sports rise" role="list" aria-label="Sports">
+        <li class="done">Basketball</li><li class="done">Volleyball</li>
+        <li>Badminton</li><li>Pickleball</li><li>Sepak Takraw</li><li>Table Tennis</li>
+      </ul>
+      <p class="sports__key rise"><i class="done"></i>Fully done <i></i>Coming soon</p>
+    </div>
+  </div>
+
+  <div class="gallery clip" data-gallery>
+    <div class="gallery__stage">
+      <figure class="slide on"><img src="assets/liga-control.jpg" width="1400" height="794" alt="LigaControl control panel: score, clocks, shot clock, possession, timeouts, buzzer and the Monitor 2 stats button"></figure>
+      <figure class="slide"><img src="assets/liga-tv.jpg" width="1400" height="788" loading="lazy" alt="Monitor 1, the TV scoreboard with 7-segment digits for score, game clock and shot clock"></figure>
+      <figure class="slide"><img src="assets/liga-stats.jpg" width="1400" height="794" loading="lazy" alt="Monitor 2, Stats Control with one-tap player stat buttons for both teams"></figure>
+      <figure class="slide"><img src="assets/liga-login.jpg" width="1400" height="794" loading="lazy" alt="The Fitness Exclusive branded GAME DAY READY login with a 3D volleyball"></figure>
+    </div>
+    <div class="gallery__tabs" role="group" aria-label="Choose a screenshot">
+      <button type="button" class="on" aria-pressed="true"><b>01</b>Control panel</button>
+      <button type="button" aria-pressed="false"><b>02</b>TV scoreboard</button>
+      <button type="button" aria-pressed="false"><b>03</b>Stats control</button>
+      <button type="button" aria-pressed="false"><b>04</b>3D login</button>
+    </div>
+  </div>
+
+  <ul class="feats" role="list">
+    <li class="rise"><span class="feats__k">Monitor 1</span><b>TV scoreboard</b>7-segment digits for score and clocks, plus a separate shot-clock TV window.</li>
+    <li class="rise"><span class="feats__k">Monitor 2</span><b>Stats Control</b>One-tap player stats and a live box score.</li>
+    <li class="rise"><span class="feats__k">Season</span><b>Liga management</b>Standings, leaders, tournament bracket, rosters with photos, and a Trial Mode.</li>
+    <li class="rise"><span class="feats__k">Broadcast</span><b>Stream &amp; share</b>OBS browser-source overlay, a phone and tablet live viewer opened by QR, and RTMP streaming via ffmpeg.</li>
+    <li class="rise"><span class="feats__k">Control</span><b>Roles, API &amp; buzzer</b>Admin and Scorekeeper roles, audit log, a REST API with API keys and Swagger, and a USB relay buzzer.</li>
+    <li class="rise"><span class="feats__k">Safety</span><b>Backups &amp; updates</b>Automatic backups to USB and OneDrive, encrypted cloud backup on Cloudflare Workers + D1, auto-update via GitHub releases, and an NSIS installer.</li>
+  </ul>
+
+  <div class="liga__foot">
+    <ul class="chips" role="list" aria-label="LigaControl tech stack">
+      <li>Electron 30</li><li>React 18</li><li>TypeScript</li><li>electron-vite</li><li>Zustand</li><li>three.js</li>
+      <li>Express 5</li><li>WebSocket</li><li>better-sqlite3</li><li>MQTT</li><li>exceljs / jspdf</li><li>ffmpeg</li>
+      <li>Vitest</li><li>fast-check</li><li>Playwright</li>
+    </ul>
+    <p class="links rise">
+      <a class="link" href="https://github.com/florendojohnlloyd/basketball-scoreboard" target="_blank" rel="noopener">GitHub<span class="sr-only"> repository (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="link" href="https://relay-web-console.vercel.app" target="_blank" rel="noopener">Relay web console<span class="sr-only"> (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </p>
+  </div>
+</section>
+
+<!-- ================= MORE WORK ================= -->
+<section class="sec more" id="more" aria-labelledby="more-title">
+  <p class="kicker"><span>04</span>More systems</p>
+  <h2 class="split big" id="more-title">Apps for teams, <em>signatures and events.</em></h2>
+  <div class="projects">
+    <article class="proj rise" aria-labelledby="ts-title">
+      <div class="proj__media proj__media--phones">
+        <img src="assets/techsupport-schedule.jpg" width="320" height="658" loading="lazy" alt="TechSupport app field engineer schedule screen">
+        <img src="assets/techsupport-workorder.jpg" width="320" height="658" loading="lazy" alt="TechSupport app work order with parts and budget requests">
+      </div>
+      <div class="proj__body">
+        <p class="app__tag">React Native &middot; Expo &middot; for ES Print</p>
+        <h3 id="ts-title">TechSupport Workflow App</h3>
+        <p>A three-role ticket workflow for Support desk, Branch Manager and Field Engineer: approvals, escalation and onsite service, activity timelines, printable and shareable service reports, and location capture for engineers in the field.</p>
+        <p class="links"><a class="link" href="https://github.com/florendojohnlloyd/TechSupportApp" target="_blank" rel="noopener">GitHub<span class="sr-only"> repository (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+      </div>
+    </article>
+
+    <article class="proj rise" aria-labelledby="es-title">
+      <div class="proj__media" aria-hidden="true">
+        <div class="ms">
+          <div class="ms__doc"><i></i><i></i><i class="s"></i>
+            <svg class="ms__sig" viewBox="0 0 220 70"><path d="M8 50c16-30 24-38 30-32s-10 36 2 34 18-40 26-36-6 30 4 30 14-22 22-20 0 16 10 14 16-14 30-12 30 2 46-2"/></svg>
+            <span class="ms__line">Signed</span></div>
+          <div class="ms__token"><i></i>Link expires in 72 h</div>
+        </div>
+      </div>
+      <div class="proj__body">
+        <p class="app__tag">Node.js on Vercel &middot; Brevo &middot; Upstash Redis</p>
+        <h3 id="es-title">E-Signature Service</h3>
+        <p>Pairs with the TechSupport app. Serverless signing links with a 72-hour token expiry, a public signing page and email delivery.</p>
+      </div>
+    </article>
+
+    <article class="proj rise" aria-labelledby="da-title">
+      <div class="proj__media" aria-hidden="true">
+        <div class="md">
+          <div class="md__side"><b>Folders</b><i class="on"></i><i></i><i></i></div>
+          <div class="md__main">
+            <div class="md__top"><span class="md__role">Manager</span><span class="md__up">Upload</span></div>
+            <div class="md__row"><i class="pdf"></i><span></span><em>Preview</em></div>
+            <div class="md__row"><i></i><span></span><em>Preview</em></div>
+            <div class="md__row"><i class="pdf"></i><span></span><em>Preview</em></div>
+            <div class="md__audit">Audit log &middot; row-level security</div>
+          </div>
+        </div>
+      </div>
+      <div class="proj__body">
+        <p class="app__tag">Next.js 14 &middot; TypeScript &middot; Supabase &middot; Tailwind &middot; Vercel</p>
+        <h3 id="da-title">Document Access System</h3>
+        <p>Secure document management with Manager and User roles: upload, preview, folders, an audit log, row-level security in the database, and dark mode.</p>
+        <p class="links"><a class="link" href="https://github.com/florendojohnlloyd/document-access-app" target="_blank" rel="noopener">GitHub<span class="sr-only"> repository (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+      </div>
+    </article>
+
+    <article class="proj rise" aria-labelledby="pb-title">
+      <div class="proj__media" aria-hidden="true">
+        <div class="mb">
+          <div class="mb__strip"><i></i><i></i><i></i><span>ESPRINT</span></div>
+          <div class="mb__cam"><span class="mb__count">3</span><small>Smile</small></div>
+        </div>
+      </div>
+      <div class="proj__body">
+        <p class="app__tag">Node.js, no dependencies &middot; HTML / CSS / JS</p>
+        <h3 id="pb-title">Esprint Photobooth</h3>
+        <p>An offline webcam photobooth for events: countdown, strip and grid layouts, filters and branded frames, silent kiosk printing and a gallery.</p>
+      </div>
+    </article>
+  </div>
+
+  <h4 class="sub split">Smaller work</h4>
+  <div class="minis">
+    <a class="mini mini--img rise" href="assets/door-access-wiring.jpg" target="_blank" rel="noopener">
+      <span class="mini__art"><img src="assets/door-access-wiring.jpg" width="1400" height="993" loading="lazy" alt="Wiring diagram: card reader, power supply, exit button and magnetic lock"></span>
+      <span class="mini__body"><b>Door Access Lock</b><span>Wiring and documentation for a reader, power supply, exit button and maglock.<span class="sr-only"> Opens the diagram in a new tab.</span></span></span>
+    </a>
+    <div class="mini rise">
+      <div class="mini__art" aria-hidden="true"><div class="gantt"><i style="--s:0%;--w:40%"></i><i style="--s:20%;--w:35%"></i><i style="--s:45%;--w:30%"></i><i style="--s:60%;--w:38%"></i></div></div>
+      <span class="mini__body"><b>Timetable &amp; Gantt generators</b><span>Project schedules built automatically with PowerShell (Excel COM) and Python.</span></span>
+    </div>
+    <div class="mini rise">
+      <div class="mini__art" aria-hidden="true"><div class="deck"><i></i><i></i><i></i></div></div>
+      <span class="mini__body"><b>Scoreboard costing &amp; deck</b><span>Project costing and a presentation deck for a scoreboard install.</span></span>
+    </div>
+    <div class="mini rise">
+      <div class="mini__art" aria-hidden="true"><div class="sheet"><i></i><i></i><i></i><i></i></div></div>
+      <span class="mini__body"><b>Transmittal sheet template</b><span>A reusable transmittal template for sending documents.</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EARLIER ================= -->
+<section class="sec earlier" id="earlier" aria-labelledby="earlier-title">
+  <p class="kicker"><span>05</span>Earlier projects</p>
+  <h2 class="split big" id="earlier-title">Where it <em>started.</em></h2>
+  <div class="older">
+    <article class="old rise">
+      <div class="old__img clip"><img src="assets/icds.jpg" width="1200" height="608" loading="lazy" alt="ICDS sign-in screen"></div>
+      <div class="old__body"><span class="old__year">2023</span><h3>ICDS</h3><p>Inventory Control &amp; Data System</p>
+        <a class="link" href="http://icds.runasp.net/Login.aspx" target="_blank" rel="noopener">Open<span class="sr-only"> ICDS (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    </article>
+    <article class="old rise">
+      <div class="old__img clip"><img src="assets/frp.jpg" width="1200" height="615" loading="lazy" alt="FRP XML Converter home screen"></div>
+      <div class="old__body"><span class="old__year">2024</span><h3>FRP XML Converter</h3><p>ASP.NET web application</p>
+        <a class="link" href="http://frpxmlconverter.runasp.net/" target="_blank" rel="noopener">Open<span class="sr-only"> FRP XML Converter (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    </article>
+    <article class="old rise">
+      <div class="old__img old__img--light clip"><img src="assets/skrs.jpg" width="827" height="350" loading="lazy" alt="SKRS desktop log-on window"></div>
+      <div class="old__body"><span class="old__year">2025</span><h3>SKRS</h3><p>Stock Registry System &middot; VB.NET</p></div>
+    </article>
+    <article class="old rise">
+      <div class="old__img old__img--type clip" aria-hidden="true"><span>TBSS</span></div>
+      <div class="old__body"><span class="old__year">2025</span><h3>TBSS</h3><p>Treasury Bond Subscription System</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= STACK ================= -->
+<section class="sec stack" id="stack" aria-labelledby="stack-title">
+  <p class="kicker"><span>06</span>Skills &amp; stack</p>
+  <h2 class="split big" id="stack-title">The tools I <em>ship with.</em></h2>
+  <div class="stack__grid">
+    <div class="group rise"><h3>Backend &amp; data</h3><ul class="chips" role="list"><li>Node.js</li><li>PHP</li><li>C#</li><li>PowerShell</li><li>Python / Flask</li><li>Express</li><li>REST API</li><li>WebSocket</li><li>MySQL</li><li>SQL Server (SSMS)</li><li>SQLite</li><li>Supabase</li></ul></div>
+    <div class="group rise"><h3>Front end &amp; apps</h3><ul class="chips" role="list"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Vue</li><li>Next.js</li><li>React Native / Expo</li><li>Electron</li><li>Tailwind</li></ul></div>
+    <div class="group rise"><h3>Cloud &amp; delivery</h3><ul class="chips" role="list"><li>Cloudflare Workers</li><li>Vercel</li><li>Upstash Redis</li><li>Brevo</li><li>Git</li><li>GitHub</li><li>Playwright</li></ul></div>
+    <div class="group rise"><h3>Hardware</h3><ul class="chips" role="list"><li>Arduino / ESP32</li><li>RFID</li><li>Turnstile controllers</li><li>Face terminals</li><li>USB relays</li><li>MQTT</li><li>Web Serial</li><li>LED panels</li></ul></div>
+    <div class="group rise"><h3>Creative &amp; tools</h3><ul class="chips" role="list"><li>Three.js</li><li>GSAP</li><li>WebGL</li><li>Blender</li><li>Figma</li><li>VS Code</li></ul></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec contact" id="contact" aria-labelledby="contact-title">
+  <p class="kicker"><span>07</span>Contact</p>
+  <h2 class="split huge" id="contact-title">Have a system that needs to <em>work in the real world?</em></h2>
+  <a class="mail rise" href="mailto:florendojohnlloyd@gmail.com"><span>florendojohnlloyd@gmail.com</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <div class="contact__row rise">
+    <a class="btn g" href="tel:+639215935809">+63 921 593 5809</a>
+    <a class="btn g" href="https://github.com/florendojohnlloyd" target="_blank" rel="noopener">GitHub<span class="sr-only"> profile (opens in a new tab)</span></a>
+    <button class="btn g js-print" type="button">Print resume</button>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <span>&copy; <span class="js-year">2026</span> John Lloyd Florendo &middot; JALOY</span>
+  <a href="#hero">Back to top &uarr;</a>
+</footer>
+
+<!-- ================= PRINT-ONLY CV ================= -->
+<section class="cv" aria-hidden="true">
+  <header class="cv__head">
+    <div>
+      <h1>John Lloyd Florendo</h1>
+      <p class="cv__role">Application Developer &middot; Full stack, backend focus &middot; Philippines</p>
+    </div>
+    <p class="cv__contact">florendojohnlloyd@gmail.com<br>+63 921 593 5809<br>github.com/florendojohnlloyd<br>florendojohnlloyd.github.io</p>
   </header>
+  <p class="cv__summary">Backend-focused full-stack developer. I build APIs, databases and admin apps, and connect them to hardware: RFID readers, turnstiles, face terminals, door controllers, relays and LED scoreboards.</p>
+  <h2>Featured systems</h2>
+  <dl class="cv__list">
+    <dt>Fitness Exclusive Gym &amp; Sports Management System <span>Live, multi-branch</span></dt>
+    <dd>RFID and Face ID gate access with anti-passback; FCARD turnstiles, Hikvision face terminals, Anviz door terminals, ESP32 relay doors; kiosk, staff console, member PWA, court QR passes, POS; online registration with PayMongo / GCash; Cloudflare cloud admin portal with multi-branch sync, encrypted backups and audit log; offline fallback. PowerShell, SQLite, JS, Cloudflare Workers, ESP32, Python.</dd>
+    <dt>LigaControl: multi-sport scoreboard <span>v1.0.2</span></dt>
+    <dd>Basketball and volleyball (more sports coming); TV scoreboard with shot-clock window, Stats Control with live box score; standings, leaders, brackets, rosters; OBS overlay, QR live viewer, RTMP streaming; roles, audit log, REST API with Swagger; USB relay buzzer; USB / OneDrive and encrypted cloud backups; auto-update. Electron, React, TypeScript, Express, WebSocket, SQLite, three.js.</dd>
+    <dt>TechSupport Workflow App (ES Print)</dt>
+    <dd>Three-role ticket workflow with approvals, escalation, timelines, service reports, location capture. React Native / Expo.</dd>
+    <dt>E-Signature Service</dt>
+    <dd>Signing links with 72-hour token expiry, public signing page, email delivery. Node.js on Vercel, Brevo, Upstash Redis.</dd>
+    <dt>Document Access System</dt>
+    <dd>Manager / User roles, upload, preview, folders, audit log, row-level security. Next.js 14, TypeScript, Supabase.</dd>
+    <dt>Esprint Photobooth</dt>
+    <dd>Offline event photobooth with layouts, filters, branded frames and silent kiosk printing. Node.js, HTML / CSS / JS.</dd>
+  </dl>
+  <h2>Earlier projects</h2>
+  <p class="cv__plain">ICDS Inventory Control &amp; Data System (2023) &middot; FRP XML Converter, ASP.NET (2024) &middot; SKRS Stock Registry System, VB.NET (2025) &middot; TBSS Treasury Bond Subscription System (2025)</p>
+  <h2>Skills</h2>
+  <p class="cv__plain"><b>Backend:</b> Node.js, PHP, C#, PowerShell, Python / Flask, Express, REST, WebSocket, MySQL, SQL Server, SQLite, Supabase.
+    <b>Front end:</b> HTML, CSS, JavaScript, TypeScript, React, Vue, Next.js, React Native / Expo, Electron.
+    <b>Cloud:</b> Cloudflare Workers, Vercel, Git, GitHub. <b>Hardware:</b> Arduino / ESP32, RFID, turnstiles, face terminals, relays, MQTT, Web Serial.
+    <b>Other:</b> Three.js, GSAP, WebGL, Blender, Figma.</p>
+</section>
 
-  <main id="main">
-
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="hero__bg" aria-hidden="true"></div>
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>Application Developer &middot; Philippines</p>
-          <h1 class="hero__title" id="hero-title">
-            <span class="line"><span class="reveal-up">John Lloyd</span></span>
-            <span class="line"><span class="reveal-up" style="--d:.08s">Florendo<span class="accent">.</span></span></span>
-          </h1>
-          <p class="hero__tag reveal" style="--d:.2s">Backend systems that <em>open real doors.</em></p>
-          <p class="hero__lead reveal" style="--d:.28s">
-            I'm <strong>JALOY</strong>, a full-stack developer with a backend focus. I build the servers, databases and
-            apps behind gyms, courts and offices, and I wire them to the hardware too: RFID readers, turnstiles,
-            face terminals, relays and LED scoreboards.
-          </p>
-          <div class="hero__cta reveal" style="--d:.36s">
-            <a class="btn btn--primary" href="#systems">
-              See the work
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-            </a>
-            <a class="btn btn--ghost" href="mailto:florendojohnlloyd@gmail.com">florendojohnlloyd@gmail.com</a>
-          </div>
-        </div>
-
-        <figure class="portrait reveal" style="--d:.15s" aria-label="Portrait of John Lloyd Florendo">
-          <div class="portrait__stage" data-tilt>
-            <div class="portrait__glow" aria-hidden="true"></div>
-            <div class="portrait__rings" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img class="portrait__img" src="assets/portrait.jpg" width="820" height="950"
-                 alt="John Lloyd Florendo in a black suit and tie">
-            <div class="faceid" aria-hidden="true">
-              <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-              <i class="scan"></i>
-            </div>
-            <div class="chip chip--a" aria-hidden="true"><span class="led"></span>Face ID &middot; match</div>
-            <div class="chip chip--b" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 12h8"/></svg>
-              Gate open
-            </div>
-          </div>
-        </figure>
-      </div>
-
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker__track">
-          <span>PowerShell</span><span>Node.js</span><span>SQLite</span><span>Cloudflare Workers</span><span>React</span><span>TypeScript</span><span>Electron</span><span>Next.js</span><span>Supabase</span><span>ESP32</span><span>C#</span><span>PHP</span><span>MySQL</span><span>Python</span><span>REST</span><span>WebSocket</span>
-          <span>PowerShell</span><span>Node.js</span><span>SQLite</span><span>Cloudflare Workers</span><span>React</span><span>TypeScript</span><span>Electron</span><span>Next.js</span><span>Supabase</span><span>ESP32</span><span>C#</span><span>PHP</span><span>MySQL</span><span>Python</span><span>REST</span><span>WebSocket</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <p class="kicker reveal"><span>01</span> About</p>
-        <div class="about__grid">
-          <h2 class="about__statement reveal" id="about-title">
-            Software that has to <em>work at the door</em>, not just on the screen.
-          </h2>
-          <div class="about__body">
-            <p class="reveal">
-              I'm a full-stack application developer with a strong backend focus: APIs, databases and the
-              server logic that holds a business together. On the front end I build admin consoles, kiosks,
-              mobile apps and PWAs.
-            </p>
-            <p class="reveal">
-              A lot of my work leaves the browser. I connect systems to physical devices: RFID readers and
-              anti-passback turnstiles, face recognition terminals, door controllers on ESP32, USB relays for
-              buzzers and sirens, and LED scoreboard panels. When the network drops, the system keeps working.
-            </p>
-            <ul class="pillars reveal" role="list">
-              <li><b>Backend &amp; data</b><span>REST APIs, SQLite / MySQL / SQL Server, sync, backups, audit logs</span></li>
-              <li><b>Hardware integration</b><span>RFID, turnstiles, face terminals, relays, ESP32, LED panels</span></li>
-              <li><b>Apps &amp; interfaces</b><span>Admin consoles, kiosks, PWAs, Electron and React Native apps</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <dl class="stats" aria-label="Portfolio at a glance">
-          <div class="stat reveal"><dt>Featured systems</dt><dd data-count="6">6</dd></div>
-          <div class="stat reveal" style="--d:.06s"><dt>Apps in the gym platform</dt><dd data-count="6">6</dd></div>
-          <div class="stat reveal" style="--d:.12s"><dt>Access device brands integrated</dt><dd data-count="4">4</dd></div>
-          <div class="stat reveal" style="--d:.18s"><dt>Earlier projects</dt><dd data-count="4">4</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- ============ FEATURED SYSTEMS ============ -->
-    <section class="section systems" id="systems" aria-labelledby="systems-title">
-      <div class="wrap">
-        <p class="kicker reveal"><span>02</span> Featured systems</p>
-        <h2 class="section__title reveal" id="systems-title">Systems I've built, <em>biggest first.</em></h2>
-
-        <!-- Flagship -->
-        <article class="flagship" aria-labelledby="fe-title" style="--hue:#ff4b3e">
-          <div class="flagship__head">
-            <div class="flagship__intro">
-              <p class="tagline reveal"><span class="live"><span class="led"></span>Live</span> Flagship &middot; running at real gym branches</p>
-              <h3 class="flagship__title reveal" id="fe-title">Fitness Exclusive<br><span>Gym &amp; Sports Management System</span></h3>
-              <p class="flagship__desc reveal">
-                A multi-branch system for a gym and sports facility. It runs the front desk, the gates, the courts
-                and the money: RFID and Face ID entry with anti-passback, court bookings and day passes, classes,
-                POS with receipts, online registration with payments, and a cloud portal that keeps every branch
-                in sync. If the internet goes down, each branch keeps running offline.
-              </p>
-              <ul class="tags reveal" role="list" aria-label="Tech stack">
-                <li>PowerShell server</li><li>SQLite</li><li>HTML / CSS / JS</li><li>Cloudflare Workers</li><li>Arduino C++ (ESP32)</li><li>Python</li>
-              </ul>
-              <p class="links reveal">
-                <a class="link" href="https://github.com/florendojohnlloyd/jaloy-fitness-system" target="_blank" rel="noopener">Public Node.js edition on GitHub<span class="sr-only"> (opens in a new tab)</span>
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-              </p>
-            </div>
-
-            <!-- CSS mock: gate monitor -->
-            <div class="gate reveal" style="--d:.1s" role="img" aria-label="Illustration of the gate monitor: a live feed of card, face and QR entries with granted and denied results">
-              <div class="gate__bar"><span class="gate__title">Gate monitor</span><span class="gate__pill"><span class="led"></span>4 devices online</span></div>
-              <ul class="gate__feed">
-                <li class="ok"><span class="ic">RFID</span><span class="who">Card &bull;&bull;&bull;&bull; 4F2A<small>Turnstile 1 &middot; time in</small></span><span class="res">Granted</span></li>
-                <li class="ok"><span class="ic">FACE</span><span class="who">Face match<small>Lobby terminal &middot; time in</small></span><span class="res">Granted</span></li>
-                <li class="ok"><span class="ic">QR</span><span class="who">Court group pass<small>Turnstile 2 &middot; counted entry</small></span><span class="res">Granted</span></li>
-                <li class="warn"><span class="ic">RFID</span><span class="who">Card &bull;&bull;&bull;&bull; 4F2A<small>Tapped again &middot; anti-passback</small></span><span class="res">Held</span></li>
-                <li class="no"><span class="ic">RFID</span><span class="who">Card &bull;&bull;&bull;&bull; 91C0<small>Plan expired</small></span><span class="res">Denied</span></li>
-              </ul>
-              <div class="gate__flow" aria-hidden="true">
-                <span class="node">Devices</span><i></i><span class="node node--hi">Branch server</span><i></i><span class="node">Cloud portal</span>
-              </div>
-            </div>
-          </div>
-
-          <ul class="caps" role="list" aria-label="What the system does">
-            <li class="reveal"><b>Gate access</b>RFID and Face ID entry with anti-passback</li>
-            <li class="reveal"><b>Devices</b>FCARD turnstiles, Hikvision face terminals, Anviz door terminals, ESP32 RFID / relay doors</li>
-            <li class="reveal"><b>Front desk</b>Members, renewals, POS and receipts, classes, day passes</li>
-            <li class="reveal"><b>Courts</b>Court bookings and counted QR passes for players and spectators</li>
-            <li class="reveal"><b>Cloud</b>Multi-branch sync, encrypted backups, audit log</li>
-            <li class="reveal"><b>Resilience</b>Offline fallback: each branch keeps working without internet</li>
-          </ul>
-
-          <h4 class="sub__title reveal">The platform: six apps and portals</h4>
-          <div class="apps">
-            <!-- Cloud Admin Portal -->
-            <article class="app app--wide reveal" aria-labelledby="app-portal">
-              <div class="mock mock--portal" aria-hidden="true">
-                <div class="mp__side"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="mp__main">
-                  <div class="mp__top"><b>Overview</b><span class="mp__branches"><em>All branches</em></span><span class="mp__theme"><i></i></span></div>
-                  <div class="mp__kpis"><span><small>Check-ins</small><i style="--w:70%"></i></span><span><small>Payments</small><i style="--w:55%"></i></span><span><small>Registrations</small><i style="--w:38%"></i></span></div>
-                  <div class="mp__chart"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:66%"></i><i style="--h:90%"></i><i style="--h:72%"></i><i style="--h:58%"></i><i style="--h:84%"></i><i style="--h:68%"></i></div>
-                  <div class="mp__alert"><span class="led led--warn"></span>At-risk members &middot; reminders</div>
-                </div>
-              </div>
-              <div class="app__body">
-                <p class="app__tag">Cloudflare Workers &middot; PWA</p>
-                <h5 id="app-portal">Cloud Admin Portal</h5>
-                <p>One portal for every branch: overview dashboard, members, payments, reports, registrations, branches, passes, backups and user accounts. At-risk member alerts and reminders, dark and light theme, installable on iPhone and Android.</p>
-              </div>
-            </article>
-
-            <!-- Online Registration -->
-            <article class="app reveal" aria-labelledby="app-reg">
-              <div class="mock mock--reg" aria-hidden="true">
-                <div class="mr__card">
-                  <b>Join online</b>
-                  <i class="f"></i><i class="f"></i><i class="f f--s"></i>
-                  <div class="mr__pay"><span class="on">PayMongo</span><span>GCash</span></div>
-                  <span class="mr__btn">Submit</span>
-                </div>
-                <div class="mr__mail">Email sent</div>
-              </div>
-              <div class="app__body">
-                <p class="app__tag">Cloudflare &middot; PayMongo &middot; Brevo</p>
-                <h5 id="app-reg">Online Registration Website</h5>
-                <p>Members sign up online and pay by PayMongo or manual GCash with a reference number and screenshot. Brevo sends the emails; cashiers approve in their own tab.</p>
-              </div>
-            </article>
-
-            <!-- Member PWA -->
-            <article class="app reveal" aria-labelledby="app-member">
-              <div class="mock mock--phone" aria-hidden="true">
-                <div class="ph">
-                  <div class="ph__notch"></div>
-                  <div class="ph__card"><small>Membership</small><b>Active</b><i></i></div>
-                  <div class="ph__qr"></div>
-                  <div class="ph__row"><span></span><span></span></div>
-                </div>
-              </div>
-              <div class="app__body">
-                <p class="app__tag">PWA</p>
-                <h5 id="app-member">Member PWA</h5>
-                <p>Members check their membership and passes on their phone, installed from the browser.</p>
-              </div>
-            </article>
-
-            <!-- Kiosk -->
-            <article class="app reveal" aria-labelledby="app-kiosk">
-              <div class="mock mock--kiosk" aria-hidden="true">
-                <div class="mk__screen">
-                  <div class="mk__ring"><i></i></div>
-                  <b>Tap your card</b>
-                  <small>or look at the camera &middot; scan your QR pass</small>
-                </div>
-                <div class="mk__stand"></div>
-              </div>
-              <div class="app__body">
-                <p class="app__tag">Touch kiosk</p>
-                <h5 id="app-kiosk">Self Check-in Kiosk</h5>
-                <p>Members tap a card or use their face; visitors scan QR passes. The result shows on screen right away.</p>
-              </div>
-            </article>
-
-            <!-- Staff console -->
-            <article class="app reveal" aria-labelledby="app-console">
-              <div class="mock mock--console" aria-hidden="true">
-                <div class="mc__tabs"><span class="on">Members</span><span>Payments</span><span>Bookings</span><span>Reports</span><span>Devices</span></div>
-                <div class="mc__rows"><i></i><i></i><i></i><i></i><i></i></div>
-              </div>
-              <div class="app__body">
-                <p class="app__tag">Gym PC app</p>
-                <h5 id="app-console">Staff Admin Console</h5>
-                <p>The front-desk app on the gym PC: members, payments, bookings, reports and device setup.</p>
-              </div>
-            </article>
-
-            <!-- Court QR passes -->
-            <article class="app app--wide app--full reveal" aria-labelledby="app-court">
-              <div class="mock mock--ticket" aria-hidden="true">
-                <div class="mt">
-                  <div class="mt__qr"></div>
-                  <div class="mt__info"><small>Court pass</small><b>Players + spectators</b><span class="mt__count"><i style="--w:60%"></i></span><small>One QR, counted entries</small></div>
-                </div>
-              </div>
-              <div class="app__body">
-                <p class="app__tag">Turnstile &middot; face terminal</p>
-                <h5 id="app-court">Court Booking QR Passes</h5>
-                <p>One counted QR for a whole booking, players and spectators, accepted at the turnstile and the face terminal.</p>
-              </div>
-            </article>
-          </div>
-
-          <div class="flagship__media">
-            <figure class="photo reveal">
-              <img src="assets/gym-floor.jpg" width="893" height="508" loading="lazy" alt="Fitness Exclusive gym floor with treadmills and weight machines">
-              <figcaption>The gym floor</figcaption>
-            </figure>
-            <figure class="photo reveal" style="--d:.06s">
-              <img src="assets/gym-court.jpg" width="893" height="505" loading="lazy" alt="Fitness Exclusive indoor multi-sports court with a wooden floor">
-              <figcaption>Multi-sports courts</figcaption>
-            </figure>
-            <div class="flows reveal" style="--d:.12s">
-              <p class="flows__title">System flow charts</p>
-              <a href="assets/flow-front-desk.jpg" target="_blank" rel="noopener"><img src="assets/flow-front-desk.jpg" loading="lazy" width="1100" height="1311" alt=""><span>Front desk<span class="sr-only"> flow chart (opens in a new tab)</span></span></a>
-              <a href="assets/flow-tickets.jpg" target="_blank" rel="noopener"><img src="assets/flow-tickets.jpg" loading="lazy" width="1000" height="1500" alt=""><span>Court tickets<span class="sr-only"> flow chart (opens in a new tab)</span></span></a>
-              <a href="assets/flow-registration.jpg" target="_blank" rel="noopener"><img src="assets/flow-registration.jpg" loading="lazy" width="1000" height="1805" alt=""><span>Registration<span class="sr-only"> and payment flow chart (opens in a new tab)</span></span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Other featured -->
-        <div class="projects">
-
-          <!-- LigaControl -->
-          <article class="proj proj--wide reveal" aria-labelledby="liga-title" style="--hue:#ffbf2e">
-            <div class="proj__media proj__media--shots">
-              <img class="shot shot--main" src="assets/liga-control-panel.jpg" width="1400" height="787" loading="lazy" alt="LigaControl operator control panel with score, fouls, shot clock and buzzer buttons">
-              <img class="shot shot--float" src="assets/liga-scoreboard.jpg" width="1100" height="618" loading="lazy" alt="LigaControl scoreboard display with game clock and shot clock">
-            </div>
-            <div class="proj__body">
-              <p class="app__tag">Electron &middot; React &middot; TypeScript</p>
-              <h3 id="liga-title">LigaControl</h3>
-              <p class="proj__sub">Basketball scoreboard &amp; relay control</p>
-              <p>A game-day system for leagues: live scoring, fouls, timers and box scores, tournament brackets and rosters. It feeds an OBS overlay and a mobile viewer opened by QR, drives a USB relay for the buzzer and siren, and plays to LED media players and shot-clock panels. Role-based login and a REST API.</p>
-              <ul class="tags" role="list" aria-label="Tech stack"><li>Electron</li><li>React</li><li>TypeScript</li><li>Express</li><li>WebSocket</li><li>Playwright</li><li>Python / Flask relay server</li><li>MQTT</li><li>Web Serial</li></ul>
-              <p class="links">
-                <a class="link" href="https://relay-web-console.vercel.app" target="_blank" rel="noopener">Relay web console<span class="sr-only"> (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-                <a class="link" href="https://github.com/florendojohnlloyd/basketball-scoreboard" target="_blank" rel="noopener">GitHub<span class="sr-only"> repository (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-              </p>
-            </div>
-          </article>
-
-          <!-- TechSupport -->
-          <article class="proj reveal" aria-labelledby="ts-title" style="--hue:#4c8dff">
-            <div class="proj__media proj__media--phones">
-              <img src="assets/techsupport-schedule.jpg" width="320" height="658" loading="lazy" alt="TechSupport app field engineer schedule screen">
-              <img src="assets/techsupport-workorder.jpg" width="320" height="658" loading="lazy" alt="TechSupport app work order with parts and budget requests">
-            </div>
-            <div class="proj__body">
-              <p class="app__tag">React Native &middot; Expo &middot; for ES Print</p>
-              <h3 id="ts-title">TechSupport Workflow App</h3>
-              <p>A three-role ticket workflow for Support desk, Branch Manager and Field Engineer: approvals, escalation and onsite service, activity timelines, printable and shareable service reports, and location capture for engineers in the field.</p>
-              <p class="links"><a class="link" href="https://github.com/florendojohnlloyd/TechSupportApp" target="_blank" rel="noopener">GitHub<span class="sr-only"> repository (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
-            </div>
-          </article>
-
-          <!-- E-Signature -->
-          <article class="proj reveal" aria-labelledby="es-title" style="--hue:#a78bfa">
-            <div class="proj__media" aria-hidden="true">
-              <div class="mock--sign">
-                <div class="ms__doc">
-                  <i class="l"></i><i class="l"></i><i class="l l--s"></i>
-                  <svg class="ms__sig" viewBox="0 0 220 70"><path d="M8 50c16-30 24-38 30-32s-10 36 2 34 18-40 26-36-6 30 4 30 14-22 22-20 0 16 10 14 16-14 30-12 30 2 46-2"/></svg>
-                  <span class="ms__line">Signed</span>
-                </div>
-                <div class="ms__token"><span class="led"></span>Link expires in 72 h</div>
-              </div>
-            </div>
-            <div class="proj__body">
-              <p class="app__tag">Node.js on Vercel &middot; Brevo &middot; Upstash Redis</p>
-              <h3 id="es-title">E-Signature Service</h3>
-              <p>Pairs with the TechSupport app. Serverless signing links with a 72-hour token expiry, a public signing page and email delivery.</p>
-            </div>
-          </article>
-
-          <!-- Document Access -->
-          <article class="proj reveal" aria-labelledby="da-title" style="--hue:#2dd4bf">
-            <div class="proj__media" aria-hidden="true">
-              <div class="mock--docs">
-                <div class="md__side"><b>Folders</b><i class="on"></i><i></i><i></i></div>
-                <div class="md__main">
-                  <div class="md__top"><span class="md__role">Manager</span><span class="md__up">Upload</span></div>
-                  <div class="md__row"><i class="pdf"></i><span></span><em>Preview</em></div>
-                  <div class="md__row"><i></i><span></span><em>Preview</em></div>
-                  <div class="md__row"><i class="pdf"></i><span></span><em>Preview</em></div>
-                  <div class="md__audit">Audit log &middot; row-level security</div>
-                </div>
-              </div>
-            </div>
-            <div class="proj__body">
-              <p class="app__tag">Next.js 14 &middot; TypeScript &middot; Supabase &middot; Tailwind &middot; Vercel</p>
-              <h3 id="da-title">Document Access System</h3>
-              <p>Secure document management with Manager and User roles: upload, preview, folders, an audit log, row-level security in the database, and dark mode.</p>
-              <p class="links"><a class="link" href="https://github.com/florendojohnlloyd/document-access-app" target="_blank" rel="noopener">GitHub<span class="sr-only"> repository (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
-            </div>
-          </article>
-
-          <!-- Photobooth -->
-          <article class="proj reveal" aria-labelledby="pb-title" style="--hue:#ff7ab6">
-            <div class="proj__media" aria-hidden="true">
-              <div class="mock--booth">
-                <div class="mb__strip"><i></i><i></i><i></i><span>ESPRINT</span></div>
-                <div class="mb__cam"><span class="mb__count">3</span><small>Smile</small></div>
-              </div>
-            </div>
-            <div class="proj__body">
-              <p class="app__tag">Node.js, no dependencies &middot; HTML / CSS / JS</p>
-              <h3 id="pb-title">Esprint Photobooth</h3>
-              <p>An offline webcam photobooth for events: countdown, strip and grid layouts, filters and branded frames, silent kiosk printing and a gallery.</p>
-            </div>
-          </article>
-        </div>
-
-        <!-- Smaller work -->
-        <h3 class="sub__title sub__title--lg reveal">Smaller work</h3>
-        <div class="minis">
-          <a class="mini mini--img reveal" href="assets/door-access-wiring.jpg" target="_blank" rel="noopener">
-            <img src="assets/door-access-wiring.jpg" width="1400" height="993" loading="lazy" alt="Wiring diagram: card reader, power supply, exit button and magnetic lock">
-            <span class="mini__body"><b>Door Access Lock</b><span>Wiring and documentation for a reader, power supply, exit button and maglock.<span class="sr-only"> Opens the diagram in a new tab.</span></span></span>
-          </a>
-          <div class="mini reveal" style="--d:.05s">
-            <div class="mini__art mini__art--gantt" aria-hidden="true"><i style="--s:0%;--w:40%"></i><i style="--s:20%;--w:35%"></i><i style="--s:45%;--w:30%"></i><i style="--s:60%;--w:38%"></i></div>
-            <span class="mini__body"><b>Timetable &amp; Gantt generators</b><span>Project schedules built automatically with PowerShell (Excel COM) and Python.</span></span>
-          </div>
-          <div class="mini reveal" style="--d:.1s">
-            <div class="mini__art mini__art--deck" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="mini__body"><b>Scoreboard costing &amp; deck</b><span>Project costing and a presentation deck for a scoreboard install.</span></span>
-          </div>
-          <div class="mini reveal" style="--d:.15s">
-            <div class="mini__art mini__art--sheet" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <span class="mini__body"><b>Transmittal sheet template</b><span>A reusable transmittal template for sending documents.</span></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ EARLIER ============ -->
-    <section class="section earlier" id="earlier" aria-labelledby="earlier-title">
-      <div class="wrap">
-        <p class="kicker reveal"><span>03</span> Earlier projects</p>
-        <h2 class="section__title reveal" id="earlier-title">Where it <em>started.</em></h2>
-        <div class="older">
-          <article class="old reveal">
-            <div class="old__img"><img src="assets/icds.jpg" width="1200" height="608" loading="lazy" alt="ICDS sign-in screen"></div>
-            <div class="old__body">
-              <span class="old__year">2023</span>
-              <h3>ICDS</h3>
-              <p>Inventory Control &amp; Data System</p>
-              <a class="link" href="http://icds.runasp.net/Login.aspx" target="_blank" rel="noopener">Open<span class="sr-only"> ICDS (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            </div>
-          </article>
-          <article class="old reveal" style="--d:.05s">
-            <div class="old__img"><img src="assets/frp.jpg" width="1200" height="615" loading="lazy" alt="FRP XML Converter home screen"></div>
-            <div class="old__body">
-              <span class="old__year">2024</span>
-              <h3>FRP XML Converter</h3>
-              <p>ASP.NET web application</p>
-              <a class="link" href="http://frpxmlconverter.runasp.net/" target="_blank" rel="noopener">Open<span class="sr-only"> FRP XML Converter (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            </div>
-          </article>
-          <article class="old reveal" style="--d:.1s">
-            <div class="old__img old__img--light"><img src="assets/skrs.jpg" width="827" height="350" loading="lazy" alt="SKRS desktop log-on window"></div>
-            <div class="old__body">
-              <span class="old__year">2025</span>
-              <h3>SKRS</h3>
-              <p>Stock Registry System &middot; VB.NET</p>
-            </div>
-          </article>
-          <article class="old reveal" style="--d:.15s">
-            <div class="old__img old__img--type" aria-hidden="true"><span>TBSS</span></div>
-            <div class="old__body">
-              <span class="old__year">2025</span>
-              <h3>TBSS</h3>
-              <p>Treasury Bond Subscription System</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ STACK ============ -->
-    <section class="section stack" id="stack" aria-labelledby="stack-title">
-      <div class="wrap">
-        <p class="kicker reveal"><span>04</span> Skills &amp; stack</p>
-        <h2 class="section__title reveal" id="stack-title">The tools I <em>ship with.</em></h2>
-        <div class="stack__grid">
-          <div class="group reveal"><h3>Backend &amp; data</h3><ul role="list"><li>Node.js</li><li>PHP</li><li>C#</li><li>PowerShell</li><li>Python / Flask</li><li>Express</li><li>REST API</li><li>WebSocket</li><li>MySQL</li><li>SQL Server (SSMS)</li><li>SQLite</li><li>Supabase</li></ul></div>
-          <div class="group reveal" style="--d:.05s"><h3>Front end &amp; apps</h3><ul role="list"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Vue</li><li>Next.js</li><li>React Native / Expo</li><li>Electron</li><li>Tailwind</li></ul></div>
-          <div class="group reveal" style="--d:.1s"><h3>Cloud &amp; delivery</h3><ul role="list"><li>Cloudflare Workers</li><li>Vercel</li><li>Upstash Redis</li><li>Brevo</li><li>Git</li><li>GitHub</li><li>Playwright</li></ul></div>
-          <div class="group reveal" style="--d:.15s"><h3>Hardware</h3><ul role="list"><li>Arduino / ESP32</li><li>RFID</li><li>Turnstile controllers</li><li>Face terminals</li><li>USB relays</li><li>MQTT</li><li>Web Serial</li><li>LED panels</li></ul></div>
-          <div class="group reveal" style="--d:.2s"><h3>Creative &amp; tools</h3><ul role="list"><li>Three.js</li><li>GSAP</li><li>WebGL</li><li>Blender</li><li>Figma</li><li>VS Code</li></ul></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <p class="kicker reveal"><span>05</span> Contact</p>
-        <h2 class="contact__title reveal" id="contact-title">Have a system that needs to <em>work in the real world?</em></h2>
-        <a class="contact__mail reveal" href="mailto:florendojohnlloyd@gmail.com">
-          florendojohnlloyd@gmail.com
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
-        <div class="contact__row reveal">
-          <a class="btn btn--ghost" href="tel:+639215935809">+63 921 593 5809</a>
-          <a class="btn btn--ghost" href="https://github.com/florendojohnlloyd" target="_blank" rel="noopener">GitHub<span class="sr-only"> profile (opens in a new tab)</span></a>
-          <button class="btn btn--ghost js-print" type="button">Print resume</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <span>&copy; <span class="js-year">2026</span> John Lloyd Florendo &middot; JALOY</span>
-      <a href="#hero">Back to top</a>
-    </div>
-  </footer>
-
-  <!-- ============ PRINT-ONLY CV ============ -->
-  <section class="cv" aria-hidden="true">
-    <header class="cv__head">
-      <div>
-        <h1>John Lloyd Florendo</h1>
-        <p class="cv__role">Application Developer &middot; Full stack, backend focus &middot; Philippines</p>
-      </div>
-      <p class="cv__contact">florendojohnlloyd@gmail.com<br>+63 921 593 5809<br>github.com/florendojohnlloyd<br>florendojohnlloyd.github.io</p>
-    </header>
-    <p class="cv__summary">Backend-focused full-stack developer. I build APIs, databases and admin apps, and connect them to hardware: RFID readers, turnstiles, face terminals, door controllers, relays and LED scoreboards.</p>
-    <h2>Featured systems</h2>
-    <dl class="cv__list">
-      <dt>Fitness Exclusive Gym &amp; Sports Management System <span>Live, multi-branch</span></dt>
-      <dd>RFID and Face ID gate access with anti-passback; FCARD turnstiles, Hikvision face terminals, Anviz door terminals, ESP32 relay doors; kiosk, staff console, member PWA, court QR passes, POS; online registration with PayMongo / GCash; Cloudflare cloud admin portal with multi-branch sync, encrypted backups and audit log; offline fallback. PowerShell, SQLite, JS, Cloudflare Workers, ESP32, Python.</dd>
-      <dt>LigaControl: basketball scoreboard &amp; relay control</dt>
-      <dd>Live scoring, timers, box scores, brackets, OBS overlay, QR mobile viewer, USB relay buzzer, LED panel integration. Electron, React, TypeScript, Express, WebSocket, Python / Flask.</dd>
-      <dt>TechSupport Workflow App (ES Print)</dt>
-      <dd>Three-role ticket workflow with approvals, escalation, timelines, service reports, location capture. React Native / Expo.</dd>
-      <dt>E-Signature Service</dt>
-      <dd>Signing links with 72-hour token expiry, public signing page, email delivery. Node.js on Vercel, Brevo, Upstash Redis.</dd>
-      <dt>Document Access System</dt>
-      <dd>Manager / User roles, upload, preview, folders, audit log, row-level security. Next.js 14, TypeScript, Supabase.</dd>
-      <dt>Esprint Photobooth</dt>
-      <dd>Offline event photobooth with layouts, filters, branded frames and silent kiosk printing. Node.js, HTML / CSS / JS.</dd>
-    </dl>
-    <h2>Earlier projects</h2>
-    <p class="cv__plain">ICDS Inventory Control &amp; Data System (2023) &middot; FRP XML Converter, ASP.NET (2024) &middot; SKRS Stock Registry System, VB.NET (2025) &middot; TBSS Treasury Bond Subscription System (2025)</p>
-    <h2>Skills</h2>
-    <p class="cv__plain"><b>Backend:</b> Node.js, PHP, C#, PowerShell, Python / Flask, Express, REST, WebSocket, MySQL, SQL Server, SQLite, Supabase.
-      <b>Front end:</b> HTML, CSS, JavaScript, TypeScript, React, Vue, Next.js, React Native / Expo, Electron.
-      <b>Cloud:</b> Cloudflare Workers, Vercel, Git, GitHub. <b>Hardware:</b> Arduino / ESP32, RFID, turnstiles, face terminals, relays, MQTT, Web Serial.
-      <b>Other:</b> Three.js, GSAP, WebGL, Blender, Figma.</p>
-  </section>
-
-  <script src="main.js" defer></script>
+<script src="main.js"></script>
+<script src="portrait-data.js"></script>
+<script src="face.js"></script>
 </body>
 </html>
