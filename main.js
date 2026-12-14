@@ -107,27 +107,43 @@
     var probe = document.createElement('div');
     probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
     document.body.appendChild(probe);
-    var svh = 0, vw = 0, heroZ = 1, stick = [], nat = [];
+    // All geometry is measured once (resize, load, content size change) in document coordinates, so the
+    // per-frame update only reads scrollY and then writes: no layout reads in the scroll path.
+    var svh = 0, vw = 0, heroZ = 1, sceneTop = 0, stick = [], nat = [], natAbs = [], cur = [];
+    function offIn(el, stop) { var y = 0; while (el && el !== stop) { y += el.offsetTop; el = el.offsetParent; } return el === stop ? y : 0; }
+    function panelOf(el) { for (var i = 0; i < panels.length; i++) if (panels[i].contains(el)) return i; return -1; }
     function measure() {
+      var sy = window.scrollY;
       svh = probe.offsetHeight || window.innerHeight;
       vw = document.documentElement.clientWidth;
       root.style.setProperty('--vw100', vw + 'px');
+      sceneTop = scene.getBoundingClientRect().top + sy;
       heroZ = Math.max(1, scene.offsetHeight - svh);
-      panels.forEach(function (p, i) { stick[i] = Math.min(0, svh - p.offsetHeight); p.style.top = stick[i] + 'px'; });
+      panels.forEach(function (p, i) {
+        stick[i] = Math.min(0, svh - p.offsetHeight); p.style.top = stick[i] + 'px';
+        natAbs[i] = marks[i].getBoundingClientRect().top + sy - (i === 0 ? svh : 0);  // marks are never stuck or transformed
+      });
+      zooms.forEach(function (z) {
+        var i = panelOf(z.el);
+        z.top = i < 0 ? z.el.getBoundingClientRect().top + sy : natAbs[i] + offIn(z.el, panels[i]);
+        z.h = z.el.offsetHeight; z.W = z.pin.clientWidth; z.H = z.pin.clientHeight;
+      });
     }
+    // where an element inside a card is on screen right now (follows the card while it is stuck)
+    function viewTop(el, absInPanel, i, y) { return i < 0 ? absInPanel - y : natAbs[i] + absInPanel - y + (cur[i] - nat[i]); }
     function put(el, k, v) { var c = el._fx || (el._fx = {}); if (c[k] !== v) { c[k] = v; el.style[k] = v; } }
-    function update() {
-      var vh = window.innerHeight, i;
+    function update(y, vh) {
+      var i;
       /* hero: pinned fly-through */
-      var hp = clamp(-scene.getBoundingClientRect().top / heroZ, 0, 1);
-      heroEl.style.setProperty('--hp', hp.toFixed(4));
-      heroEl.classList.toggle('gone', hp > 0.34);
+      var hp = clamp((y - sceneTop) / heroZ, 0, 1), hps = hp.toFixed(4);
+      if (heroEl._hp !== hps) { heroEl._hp = hps; heroEl.style.setProperty('--hp', hps); }
+      var gone = hp > 0.34; if (heroEl._gone !== gone) { heroEl._gone = gone; heroEl.classList.toggle('gone', gone); }
       if (window.JaloyFace) window.JaloyFace.setZoom(clamp(hp / 0.94, 0, 1));
-      for (i = 0; i < panels.length; i++) nat[i] = marks[i].getBoundingClientRect().top - (i === 0 ? svh : 0);
+      for (i = 0; i < panels.length; i++) { nat[i] = natAbs[i] - y; cur[i] = Math.max(nat[i], stick[i]); }
       /* panels */
       var ringR = 0, ringA = 0;
       for (i = 0; i < panels.length; i++) {
-        var P = panels[i], tr = '', origin = '', clip = '', shade = 0, hide = false, cur = Math.max(nat[i], stick[i]);
+        var P = panels[i], tr = '', origin = '', clip = '', shade = 0, hide = false;
         if (i === 0 && nat[0] > 0.5) {
           // About opens out of the face: held in place, a circle grows from the centre while it scales 0.85 -> 1
           var q = clamp((hp - 0.52) / 0.44, 0, 1), s = 0.85 + 0.15 * easeOut(q);
@@ -141,7 +157,7 @@
           var qc = easeOut(clamp((vh - nat[i]) / vh, 0, 1));
           clip = 'inset(0 ' + ((1 - qc) * 7).toFixed(2) + '% 0 round 32px 32px 0 0)';
           if (contactTitle) {
-            put(contactTitle, 'transform', 'scale(' + (1.16 - 0.16 * qc).toFixed(4) + ')');
+            put(contactTitle, 'transform', 'translate3d(0,0,0) scale(' + (1.16 - 0.16 * qc).toFixed(4) + ')');
             put(contactTitle, 'transformOrigin', '0 100%');
           }
         } else if (i === panels.length - 1 && contactTitle) put(contactTitle, 'transform', '');
@@ -149,15 +165,14 @@
           // card stack: the next card slides up over this one, which sinks back and darkens
           var p = clamp((vh - nat[i + 1]) / vh, 0, 1);
           if (p > 0) {
-            origin = '50% ' + (vh * 0.5 - cur).toFixed(1) + 'px';
+            origin = '50% ' + (vh * 0.5 - cur[i]).toFixed(1) + 'px';
             tr = 'translate3d(0,' + (-p * vh * 0.05).toFixed(1) + 'px,0) scale(' + (1 - 0.08 * p).toFixed(4) + ')';
             shade = p * 0.8; hide = p >= 0.999;
           }
         }
         put(P, 'transform', tr); put(P, 'transformOrigin', origin); put(P, 'clipPath', clip);
         put(P, 'opacity', hide ? '0' : '');
-        put(shades[i], 'opacity', shade ? shade.toFixed(3) : '');
-        var mv = !!tr && !hide; if (P._mv !== mv) { P._mv = mv; P.classList.toggle('moving', mv); }
+        put(shades[i], 'opacity', shade ? shade.toFixed(3) : '0');
       }
       if (iris) {
         put(iris, 'width', (ringR * 2).toFixed(1) + 'px'); put(iris, 'height', (ringR * 2).toFixed(1) + 'px');
@@ -165,17 +180,17 @@
       }
       /* zoom scenes: a small picture grows to fill the screen behind a huge title that flies past */
       for (i = 0; i < zooms.length; i++) {
-        var z = zooms[i], r = z.el.getBoundingClientRect();
-        if (r.bottom < -80 || r.top > vh + 80) continue;
-        var zp = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
-        var VW = z.pin.clientWidth, VH = z.pin.clientHeight, ph = VW < 820;
+        var z = zooms[i], zt = z.top - y;
+        if (zt + z.h < -80 || zt > vh + 80) continue;
+        var zp = clamp(-zt / Math.max(1, z.h - vh), 0, 1);
+        var VW = z.W, VH = z.H, ph = VW < 820;
         var W0 = ph ? VW * 0.8 : Math.min(VW * 0.4, 640), H0 = W0 * 0.6, s0 = W0 / VW;
         var e = easeIO(clamp(zp / 0.62, 0, 1)), sc = s0 + (1 - s0) * e;
         var w = W0 + (VW - W0) * e, h = H0 + (VH - H0) * e;
         var ix = Math.max(0, (VW - w / sc) / 2), iy = Math.max(0, (VH - h / sc) / 2), rad = 26 * (1 - e) / sc;
         put(z.media, 'transform', 'scale(' + sc.toFixed(4) + ')');
         put(z.media, 'clipPath', 'inset(' + iy.toFixed(1) + 'px ' + ix.toFixed(1) + 'px round ' + rad.toFixed(1) + 'px)');
-        put(z.img, 'transform', 'scale(' + (1.12 - 0.12 * zp).toFixed(4) + ')');
+        put(z.img, 'transform', 'translate3d(0,0,0) scale(' + (1.12 - 0.12 * zp).toFixed(4) + ')');
         var t1 = clamp((zp - 0.16) / 0.5, 0, 1), to = 1 - clamp((zp - 0.3) / 0.3, 0, 1);
         put(z.title, 'transform', 'translate3d(0,0,0) scale(' + (1 + 2.4 * t1 * t1).toFixed(4) + ')');
         put(z.title, 'opacity', to.toFixed(3));
@@ -197,20 +212,14 @@
       var id = a.getAttribute('href').slice(1), t = id && document.getElementById(id);
       if (!t) return;
       var y = null;
-      if (t === heroEl || t === scene) y = scene.getBoundingClientRect().top + window.scrollY;
-      else for (var i = 0; i < panels.length; i++) if (t.parentNode === panels[i]) y = nat[i] + window.scrollY;
+      if (t === heroEl || t === scene) y = sceneTop;
+      else for (var i = 0; i < panels.length; i++) if (t.parentNode === panels[i]) y = natAbs[i];
       if (y === null) return;
       e.preventDefault();
-      window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'smooth' });
+      scrollToY(Math.max(0, Math.round(y)));
       if (history.pushState) history.pushState(null, '', '#' + id);
     });
-    measure();
-    var mT = 0;
-    function remeasure() { if (mT) return; mT = requestAnimationFrame(function () { mT = 0; measure(); onScroll(); }); }
-    window.addEventListener('resize', remeasure);
-    window.addEventListener('load', remeasure);
-    if (window.ResizeObserver) { var ro = new ResizeObserver(remeasure); panels.forEach(function (p) { ro.observe(p); }); ro.observe(scene); }
-    return { update: update, heroEnd: function () { return heroZ; } };
+    return { update: update, measure: measure, viewTop: viewTop, panelOf: panelOf, offIn: offIn, panels: panels, heroEnd: function () { return heroZ; } };
   })();
 
   /* ---------- 5. scroll-driven: progress, nav, rail, parallax, network ---------- */
@@ -218,28 +227,46 @@
   var bar = document.querySelector('.progress i');
   var rail = document.querySelector('.rail');
   var railFill = document.querySelector('.rail__track i');
-  var para = REDUCE ? [] : $$('[data-speed]');
-  var ticking = false;
+  var para = (REDUCE ? [] : $$('[data-speed]')).map(function (el) { return { el: el, sp: parseFloat(el.getAttribute('data-speed')) || 0 }; });
+  var docMax = 1, vhNow = window.innerHeight, lastY = -1, lastVh = -1, ticking = false;
+  function flag(el, cls, on) { if (el && el['_' + cls] !== on) { el['_' + cls] = on; el.classList.toggle(cls, on); } }
+  /* measure everything the scroll path needs; never called from inside a frame's writes */
+  function measureAll() {
+    vhNow = window.innerHeight;
+    if (scenes) scenes.measure();
+    var sy = window.scrollY;
+    docMax = Math.max(1, document.documentElement.scrollHeight - vhNow);
+    para.forEach(function (o) {
+      var box = o.el.parentNode;
+      o.i = scenes ? scenes.panelOf(box) : -1;
+      o.top = o.i >= 0 ? scenes.offIn(box, scenes.panels[o.i]) : box.getBoundingClientRect().top + sy;
+      o.h = box.offsetHeight;
+    });
+    lastY = -1;
+  }
+  /* one frame: read scrollY once, then only write */
+  function render(force) {
+    var y = window.scrollY, vh = vhNow;
+    if (!force && y === lastY && vh === lastVh) return;
+    lastY = y; lastVh = vh;
+    var k = Math.min(1, y / docMax);
+    bar.style.transform = 'scaleX(' + k.toFixed(4) + ')';
+    if (railFill) railFill.style.transform = 'scaleY(' + k.toFixed(4) + ')';
+    flag(nav, 'scrolled', y > 40);
+    if (scenes) scenes.update(y, vh);
+    flag(rail, 'on', scenes ? y > scenes.heroEnd() * 0.9 : y > vh * 0.7);
+    for (var i = 0; i < para.length; i++) {
+      var o = para[i], top = scenes ? scenes.viewTop(o.el, o.top, o.i, y) : o.top - y;
+      if (top + o.h < -100 || top > vh + 100) continue;
+      var off = (top + o.h / 2 - vh / 2) * -o.sp, lim = o.h * 0.1;
+      off = Math.max(-lim, Math.min(lim, off));
+      o.el.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0)';
+    }
+    net.check(y, !scenes && y > vh * 0.55);
+  }
   function onScroll() {
     if (ticking) return; ticking = true;
-    requestAnimationFrame(function () {
-      ticking = false;
-      var y = window.scrollY, vh = window.innerHeight;
-      var max = Math.max(1, document.documentElement.scrollHeight - vh), k = Math.min(1, y / max);
-      bar.style.transform = 'scaleX(' + k.toFixed(4) + ')';
-      if (railFill) railFill.style.transform = 'scaleY(' + k.toFixed(4) + ')';
-      nav.classList.toggle('scrolled', y > 40);
-      var past = scenes ? (scenes.update(), y > scenes.heroEnd() * 0.9) : y > vh * 0.7;
-      if (rail) rail.classList.toggle('on', past);
-      for (var i = 0; i < para.length; i++) {
-        var el = para[i], r = el.parentNode.getBoundingClientRect();
-        if (r.bottom < -100 || r.top > vh + 100) continue;
-        var off = (r.top + r.height / 2 - vh / 2) * -parseFloat(el.getAttribute('data-speed'));
-        var lim = r.height * 0.1; off = Math.max(-lim, Math.min(lim, off));
-        el.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0)';
-      }
-      net.check(y, scenes ? y > scenes.heroEnd() * 0.98 : y > vh * 0.55);
-    });
+    requestAnimationFrame(function () { ticking = false; render(); });
   }
 
   /* ---------- 6. faint background network (lower sections only) ---------- */
@@ -248,7 +275,7 @@
     if (!cv) return { check: function () {} };
     var g = cv.getContext('2d'), W = 0, H = 0, DPR = 1, P = [], on = false, running = false, last = 0, scrollY0 = 0;
     function size() {
-      DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+      DPR = 1;                                    // faint lines: full resolution is not worth the fill cost
       W = window.innerWidth; H = window.innerHeight;
       cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
       var n = W < 820 ? 26 : 54;
@@ -310,8 +337,69 @@
     };
   })();
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  onScroll();
+  var mT = 0;
+  function remeasure() { if (mT) return; mT = requestAnimationFrame(function () { mT = 0; measureAll(); render(true); }); }
+  window.addEventListener('resize', remeasure);
+  window.addEventListener('load', remeasure);
+  if (window.ResizeObserver) new ResizeObserver(remeasure).observe(document.getElementById('main'));
+  measureAll(); onScroll();
+
+  /* ---------- 5b. inertial wheel scrolling (desktop mouse / trackpad only) ----------
+     Wheel input moves a target; each frame the page eases toward it and the scroll-linked scenes are
+     rendered in the same frame. Touch, keyboard, scrollbar drag and find-in-page stay native (they are
+     synced back), and it is off for reduced motion, touch-first devices and ?nosmooth. */
+  var smooth = (function () {
+    var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (REDUCE || JUMP || !fine || params.has('nosmooth') || !window.requestAnimationFrame) return null;
+    var target = window.scrollY, pos = target, raf = 0, lastT = 0, tween = null, ours = -1;
+    function max() { return docMax; }
+    function step(t) {
+      raf = 0;
+      var dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 1 / 60; lastT = t;
+      if (tween) {
+        var k = Math.min(1, (t - tween.t0) / tween.d), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        pos = tween.from + (tween.to - tween.from) * e; target = pos;
+        if (k >= 1) tween = null;
+      } else {
+        pos += (target - pos) * (1 - Math.exp(-dt * 9.5));          // ~Lenis lerp 0.1 at 60 fps, frame-rate independent
+        if (Math.abs(target - pos) < 0.4) pos = target;
+      }
+      ours = Math.round(pos);
+      window.scrollTo({ top: ours, behavior: 'instant' });
+      render();                                                    // same frame: no one-frame lag behind the scroll
+      if (pos !== target || tween) raf = requestAnimationFrame(step); else lastT = 0;
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(step); }
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || e.defaultPrevented || document.body.style.overflow === 'hidden') return;
+      var dy = e.deltaY, dx = e.deltaX;
+      if (Math.abs(dx) > Math.abs(dy)) return;                      // horizontal gestures stay native
+      if (e.deltaMode === 1) dy *= 16; else if (e.deltaMode === 2) dy *= window.innerHeight;
+      e.preventDefault();
+      tween = null;
+      if (!raf) { pos = window.scrollY; if (Math.abs(target - pos) > 2) target = pos; }
+      target = Math.max(0, Math.min(max(), target + dy));
+      kick();
+    }, { passive: false });
+    // anything else that scrolls (keys, scrollbar, find, focus) wins: follow it
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (raf && Math.abs(y - ours) <= 1) return;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; lastT = 0; tween = null; }
+      pos = target = y;
+    }, { passive: true });
+    return {
+      to: function (y) {
+        var from = window.scrollY, d = Math.abs(y - from);
+        tween = { from: from, to: Math.max(0, Math.min(max(), y)), t0: performance.now(), d: Math.min(1900, 700 + d * 0.12) };
+        pos = from; kick();
+      }
+    };
+  })();
+  function scrollToY(y) {
+    if (smooth) smooth.to(y);
+    else window.scrollTo({ top: y, behavior: REDUCE ? 'auto' : 'smooth' });
+  }
 
   /* ---------- 7. active section in nav + rail ---------- */
   var navLinks = $$('.nav__links a'), railLinks = $$('.rail a');

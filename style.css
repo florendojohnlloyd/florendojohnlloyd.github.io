@@ -36,7 +36,7 @@ em{font-style:normal}
 /* ---------- nav ---------- */
 .nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;
   padding:20px var(--gut);transition:padding .5s var(--ease),background .5s,border-color .5s;border-bottom:1px solid transparent}
-.nav.scrolled{padding-top:12px;padding-bottom:12px;background:rgba(8,1,4,.62);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-color:var(--line)}
+.nav.scrolled{padding-top:12px;padding-bottom:12px;background:rgba(8,1,4,.9);border-color:var(--line)}
 .brand{font-weight:800;letter-spacing:.22em;font-size:13px}
 .brand i{font-style:normal;color:var(--red)}
 .nav__links{display:flex;gap:4px}
@@ -78,7 +78,7 @@ em{font-style:normal}
 #photo{position:absolute;z-index:1;opacity:0;pointer-events:none;object-fit:contain;max-width:none;mix-blend-mode:screen;
   filter:url(#duo) contrast(1.1);
   -webkit-mask-image:linear-gradient(#000 62%,transparent 92%);mask-image:linear-gradient(#000 62%,transparent 92%)}
-.grain{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+.grain{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.035;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .copy{position:absolute;z-index:6;left:var(--gut);top:50%;transform:translateY(-50%);max-width:min(560px,44vw)}
 .eb{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--red2);font-weight:700;display:flex;gap:12px;align-items:center;margin-bottom:22px}
@@ -91,7 +91,7 @@ h1 span{display:block}
 .btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:99px;font-weight:700;font-size:14px;transition:transform .5s var(--ease),box-shadow .5s,background .4s,border-color .4s}
 .btn.r{background:linear-gradient(180deg,#ff5a77,#e11d48);color:#fff;box-shadow:0 12px 40px -12px rgba(255,60,95,.7),inset 0 1px 0 rgba(255,255,255,.25)}
 .btn.r:hover{transform:translateY(-2px);box-shadow:0 20px 50px -12px rgba(255,60,95,.85),inset 0 1px 0 rgba(255,255,255,.25)}
-.btn.g{border:1px solid var(--line2);background:rgba(255,77,109,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f1dfe3}
+.btn.g{border:1px solid var(--line2);background:rgba(24,4,10,.72);color:#f1dfe3}
 .btn.g:hover{border-color:rgba(255,140,165,.45);background:rgba(255,77,109,.12);transform:translateY(-2px)}
 .btn svg{width:16px;height:16px}
 .hint{position:absolute;right:var(--gut);bottom:34px;z-index:6;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);font-weight:600;opacity:0;transition:opacity 1.2s var(--ease);pointer-events:none}
@@ -176,7 +176,7 @@ strong{color:var(--ink);font-weight:700}
 .photo__in{position:absolute;inset:-12% 0;will-change:transform}
 .photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.8s var(--ease)}
 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(20,2,8,.6));pointer-events:none}
-.photo figcaption{position:absolute;z-index:1;left:16px;bottom:14px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:99px;background:rgba(8,1,4,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.photo figcaption{position:absolute;z-index:1;left:16px;bottom:14px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:99px;background:rgba(8,1,4,.78)}
 
 /* capabilities */
 .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -504,16 +504,18 @@ html.fx .panel--about{margin-top:-100svh}
 html.fx .panel--contact{min-height:calc(100svh - 80px);display:flex;flex-direction:column;justify-content:center;padding-bottom:clamp(40px,6vw,80px)}
 html.fx .panel--contact .contact{padding-top:clamp(72px,8vw,120px);padding-bottom:0}
 html.fx .panel__shade{position:absolute;inset:0;z-index:30;border-radius:inherit;background:#020001;opacity:0;pointer-events:none}
-html.fx .panel.moving{will-change:transform}
-html.fx .panel.moving>.panel__shade{will-change:opacity}
-html.fx #net{z-index:5;mix-blend-mode:screen}
+/* the cards stay on their own GPU layers the whole time: no re-raster when a curtain starts or ends */
+html.fx .panel{will-change:transform}
+html.fx .panel__shade{will-change:opacity}
+/* the fixed network canvas would sit under opaque cards; under fx it is not drawn at all */
+html.fx #net{display:none}
 
 html.fx .zoom{height:240svh;width:var(--vw100,100vw);margin-left:calc(50% - var(--vw100,100vw) / 2);margin-top:calc(clamp(48px,6vw,80px) - 18svh)}
 html.fx .liga{padding-top:0}
 html.fx .liga .zoom{margin-top:0;margin-bottom:clamp(40px,5vw,72px)}
 html.fx .zoom__pin{position:sticky;top:0;height:100svh;aspect-ratio:auto;border:0;border-radius:0;background:transparent;overflow:hidden}
 html.fx .zoom__media{will-change:transform;transform-origin:50% 50%}
-html.fx .zoom__media img{transform-origin:50% 50%}
+html.fx .zoom__media img{transform-origin:50% 50%;will-change:transform}
 html.fx .zoom__title{will-change:transform,opacity}
 html.fx .zoom__cap{opacity:0}
 

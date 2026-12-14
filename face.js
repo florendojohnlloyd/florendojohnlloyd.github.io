@@ -18,6 +18,8 @@
   if (JUMP) document.documentElement.classList.add('jump');
 
   var TAU = Math.PI * 2;
+  // weaker machines (few cores / little memory) get fewer dots and a 1x canvas
+  var LITE = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
   var W = 0, H = 0, DPR = 1, phone = false;
   var box = { x: 0, y: 0, w: 0, h: 0 };          // where the portrait sits on screen (CSS px)
   var IMG_AR = 950 / 820;                          // portrait height / width
@@ -28,7 +30,7 @@
   var pulses = [], nextPulse = 0;
   var zoom = 0, ZMAX = 26;                         // camera zoom 0..1 and the scale reached at 1
   var formedAt = 3.9;                              // seconds until the face is complete
-  var photoA = 0, photoTarget = 0, revealDone = false, hoverFace = false;
+  var photoA = 0, photoTarget = 0, revealDone = false, hoverFace = false, photoVis = true, photoT = '';
 
   function now() { return (performance.now() - clockStart) / 1000 + (JUMP ? 30 : 0); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -190,7 +192,7 @@
   function layout() {
     var r = hero.getBoundingClientRect();
     W = r.width; H = r.height; phone = W < 820;
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = Math.min(window.devicePixelRatio || 1, LITE ? 1 : 1.5);
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
     var bh, bw;
@@ -315,7 +317,7 @@
   var SPR = makeSprite('rgba(255,220,228,1)', 'rgba(255,77,109,0.55)');
   var SPR_HUB = makeSprite('rgba(255,245,247,1)', 'rgba(255,110,140,0.75)');
 
-  var BUCKETS = 7;
+  var BUCKETS = 7, bodyFormed = null;
   function frame() {
     var t = REDUCED ? 999 : now();
     var dt = 1 / 60;
@@ -485,14 +487,23 @@
         } else photoTarget = hoverFace && formed > 0.99 ? 0.3 : 0;
       }
       photoA += (photoTarget - photoA) * 0.035;
-      photo.style.opacity = (photoA * fade).toFixed(3);
-      if (zp > 0) {
-        photo.style.transformOrigin = (zfx - box.x).toFixed(1) + 'px ' + (zfy - box.y).toFixed(1) + 'px';
-        photo.style.transform = 'translate(' + (ztx - zfx).toFixed(1) + 'px,' + (zty - zfy).toFixed(1) + 'px) scale(' + zs.toFixed(3) + ')';
-      } else if (photo.style.transform) photo.style.transform = '';
+      // the photo carries an SVG filter + mask: keep it out of rendering while it is invisible,
+      // and only move it with the camera when it can actually be seen
+      var pa = photoA * fade, pv = pa > 0.004;
+      if (photoVis !== pv) { photoVis = pv; photo.style.visibility = pv ? '' : 'hidden'; }
+      if (pv) {
+        photo.style.opacity = pa.toFixed(3);
+        var pt = zp > 0 ? 'translate3d(' + (ztx - zfx).toFixed(1) + 'px,' + (zty - zfy).toFixed(1) + 'px,0) scale(' + zs.toFixed(3) + ')' : '';
+        if (pt !== photoT) {
+          photoT = pt;
+          photo.style.transformOrigin = (zfx - box.x).toFixed(1) + 'px ' + (zfy - box.y).toFixed(1) + 'px';
+          photo.style.transform = pt;
+        }
+      }
     }
 
-    document.body.classList.toggle('formed', formed > 0.99);
+    var isFormed = formed > 0.99;
+    if (isFormed !== bodyFormed) { bodyFormed = isFormed; document.body.classList.toggle('formed', isFormed); }
   }
   // run only while the hero can be seen and the tab is visible
   var running = false, heroVisible = true;
@@ -552,7 +563,7 @@
 
   var img = new Image();
   img.onload = function () {
-    var target = window.innerWidth < 820 ? 560 : 900;
+    var target = window.innerWidth < 820 ? (LITE ? 420 : 560) : (LITE ? 640 : 900);
     start(samplePortrait(img, target));
   };
   img.src = window.PORTRAIT_SAMPLE;
