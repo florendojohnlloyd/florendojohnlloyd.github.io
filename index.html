@@ -2,380 +2,545 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JL — Application Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>John Lloyd Florendo (JALOY) | Application Developer</title>
+  <meta name="description" content="John Lloyd Florendo (JALOY), an application developer in the Philippines. Backend-focused full-stack systems that connect to real hardware: RFID, turnstiles, face terminals, relays and LED scoreboards.">
+  <meta name="theme-color" content="#07080b">
+  <meta property="og:title" content="John Lloyd Florendo | Application Developer">
+  <meta property="og:description" content="Backend-focused full-stack developer building hardware-integrated systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/portrait.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080b'/%3E%3Cpath d='M22 16h20v6h-7v18a10 10 0 0 1-17 7l4-5a4 4 0 0 0 7-2V22h-7z' fill='%23c6f432'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style3.css">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/portrait.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- GRAIN -->
-  <div class="grain"></div>
-
-  <!-- CURSOR -->
-  <div id="cursor">
-    <div class="c-dot"></div>
-    <div class="c-ring"></div>
-    <div class="c-label"></div>
-  </div>
-
-  <!-- LOADER -->
-  <div id="loader">
-    <div class="l-logo">
-      <!-- mini sphere in loader -->
-      <div class="l-sphere">
-        <div class="ls-core"></div>
-        <div class="ls-ring ls-ring-1"></div>
-        <div class="ls-ring ls-ring-2"></div>
-        <div class="ls-ring ls-ring-3"></div>
-        <div class="ls-dot ls-dot-1"></div>
-        <div class="ls-dot ls-dot-2"></div>
-        <div class="ls-dot ls-dot-3"></div>
-      </div>
-      <div style="font-size:11px;font-weight:800;letter-spacing:8px;margin-top:8px">JALOY</div>
-    </div>
-    <div class="l-track"><div class="l-bar" id="lBar"></div></div>
-    <div class="l-pct"  id="lPct">0%</div>
-  </div>
-
-  <!-- THREE.JS — full scene (bg + 3D object + orbits + particles) -->
-  <canvas id="webgl"></canvas>
-
-  <!-- UI LAYER -->
-  <div id="ui">
-
-    <!-- NAV -->
-    <nav id="nav">
-      <div class="logo" id="navLogo">
-        <!-- simple geometric logo mark -->
-        <div class="logo-icon" id="logoIcon">
-          <svg class="logo-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="2" width="32" height="32" rx="4" stroke="rgba(122,184,255,0.7)" stroke-width="1.5"/>
-            <text x="18" y="24" text-anchor="middle" font-size="13" font-weight="900"
-                  font-family="Inter,sans-serif" fill="#fff" letter-spacing="1">&lt;/&gt;</text>
-          </svg>
-        </div>
-        <div class="logo-text">
-          <span class="logo-name">JALOY</span>
-          <span class="logo-sub">DEV</span>
-        </div>
-      </div>
-      <div class="nav-links" id="navLinks">
-        <a href="#home"    class="nl active">HOME</a>
-        <a href="#about"   class="nl">ABOUT</a>
-        <a href="#skills"  class="nl">SKILLS</a>
-        <a href="#work"    class="nl">WORK</a>
-        <a href="#contact" class="nl">CONTACT</a>
-      </div>
-      <!-- hamburger — mobile only -->
-      <button class="ham-btn" id="hamBtn" aria-label="Menu" style="display:none">
-        <span></span><span></span><span></span>
-      </button>
-    </nav>
-
-    <!-- HERO -->
-    <section id="home" class="hero">
-      <div class="hero-left">
-        <div class="eyebrow"  id="ey">Application DEVELOPER</div>
-        <h1>
-          <span class="hl" id="hl1"><span id="type1"></span><span class="cursor-blink" id="cur1">|</span></span>
-          <span class="hl blue" id="hl2"><span id="type2"></span><span class="cursor-blink" id="cur2">|</span></span>
-        </h1>
-        <div class="roles" id="roles">
-          <span>Full Stack Developer</span>
-          <span>Interactive Experiences</span>
-          <span>Web Developer</span>
-        </div>
-        <button class="btn-explore" id="btnExplore">
-          <span class="btn-circle">→</span>
-          EXPLORE MY WORK
+  <header class="nav" id="top">
+    <div class="nav__inner wrap">
+      <a class="brand" href="#hero" aria-label="JALOY, back to top">
+        <span class="brand__mark" aria-hidden="true">J</span>
+        <span class="brand__text">JALOY</span>
+      </a>
+      <nav class="nav__links" id="nav-links" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#systems">Systems</a>
+        <a href="#earlier">Earlier work</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="btn btn--ghost btn--sm js-print" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M7 14h10v7H7z"/></svg>
+          Resume
+        </button>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <span></span><span></span>
         </button>
       </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>Application Developer &middot; Philippines</p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="line"><span class="reveal-up">John Lloyd</span></span>
+            <span class="line"><span class="reveal-up" style="--d:.08s">Florendo<span class="accent">.</span></span></span>
+          </h1>
+          <p class="hero__tag reveal" style="--d:.2s">Backend systems that <em>open real doors.</em></p>
+          <p class="hero__lead reveal" style="--d:.28s">
+            I'm <strong>JALOY</strong>, a full-stack developer with a backend focus. I build the servers, databases and
+            apps behind gyms, courts and offices, and I wire them to the hardware too: RFID readers, turnstiles,
+            face terminals, relays and LED scoreboards.
+          </p>
+          <div class="hero__cta reveal" style="--d:.36s">
+            <a class="btn btn--primary" href="#systems">
+              See the work
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="mailto:florendojohnlloyd@gmail.com">florendojohnlloyd@gmail.com</a>
+          </div>
+        </div>
+
+        <figure class="portrait reveal" style="--d:.15s" aria-label="Portrait of John Lloyd Florendo">
+          <div class="portrait__stage" data-tilt>
+            <div class="portrait__glow" aria-hidden="true"></div>
+            <div class="portrait__rings" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img class="portrait__img" src="assets/portrait.jpg" width="820" height="950"
+                 alt="John Lloyd Florendo in a black suit and tie">
+            <div class="faceid" aria-hidden="true">
+              <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+              <i class="scan"></i>
+            </div>
+            <div class="chip chip--a" aria-hidden="true"><span class="led"></span>Face ID &middot; match</div>
+            <div class="chip chip--b" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 12h8"/></svg>
+              Gate open
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <span>PowerShell</span><span>Node.js</span><span>SQLite</span><span>Cloudflare Workers</span><span>React</span><span>TypeScript</span><span>Electron</span><span>Next.js</span><span>Supabase</span><span>ESP32</span><span>C#</span><span>PHP</span><span>MySQL</span><span>Python</span><span>REST</span><span>WebSocket</span>
+          <span>PowerShell</span><span>Node.js</span><span>SQLite</span><span>Cloudflare Workers</span><span>React</span><span>TypeScript</span><span>Electron</span><span>Next.js</span><span>Supabase</span><span>ESP32</span><span>C#</span><span>PHP</span><span>MySQL</span><span>Python</span><span>REST</span><span>WebSocket</span>
+        </div>
+      </div>
     </section>
-    
-    <!-- SCROLL HINT -->
-    <div class="hint-scroll" id="hScroll">
-      <div class="h-mouse"><span></span></div>
-      <div class="h-txt"><em>SCROLL</em><em>TO EXPLORE</em></div>
-    </div>
 
-    <!-- MOUSE HINT -->
-    <div class="hint-mouse" id="hMouse">
-      <div class="h-mouse"></div>
-      <div class="h-txt"><em>MOVE YOUR MOUSE</em><em>TO EXPLORE</em></div>
-    </div>
-
-  </div><!-- /ui -->
-
-  <!-- ── PAGE SECTIONS ── -->
-
-  <!-- ABOUT -->
-  <section id="about" class="psec">
-    <div class="pw pw--about">
-
-      <!-- LEFT: tag + heading + stats -->
-      <div class="pl">
-        <div class="ptag sa-fade-up">01 / ABOUT</div>
-        <h2 class="ph2 sa-fade-up" style="--sd:.1s">Turning<br>ideas into<br>digital<br>experiences.</h2>
-        <div class="pstats sa-fade-up" style="--sd:.22s">
-          <div><b class="stat-num" data-val="3">0</b><span>YEARS EXP</span></div>
-          <div><b class="stat-num" data-val="10">0</b><span>PROJECTS</span></div>
-          <div><b class="stat-num" data-val="100">0</b><span>Branches</span></div>
-        </div>
-      </div>
-
-      <!-- CENTRE: profile picture -->
-      <div class="about-photo-col sa-fade-up" style="--sd:.14s">
-        <div class="about-photo-wrap">
-          <img src="profile pic.png" alt="John Lloyd Florendo">
-          <!-- decorative corner accents -->
-          <div class="photo-corner tl"></div>
-          <div class="photo-corner tr"></div>
-          <div class="photo-corner bl"></div>
-          <div class="photo-corner br"></div>
-          <!-- status badge -->
-          <div class="photo-badge">
-            <span class="badge-dot"></span>
-            AVAILABLE FOR WORK
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <p class="kicker reveal"><span>01</span> About</p>
+        <div class="about__grid">
+          <h2 class="about__statement reveal" id="about-title">
+            Software that has to <em>work at the door</em>, not just on the screen.
+          </h2>
+          <div class="about__body">
+            <p class="reveal">
+              I'm a full-stack application developer with a strong backend focus: APIs, databases and the
+              server logic that holds a business together. On the front end I build admin consoles, kiosks,
+              mobile apps and PWAs.
+            </p>
+            <p class="reveal">
+              A lot of my work leaves the browser. I connect systems to physical devices: RFID readers and
+              anti-passback turnstiles, face recognition terminals, door controllers on ESP32, USB relays for
+              buzzers and sirens, and LED scoreboard panels. When the network drops, the system keeps working.
+            </p>
+            <ul class="pillars reveal" role="list">
+              <li><b>Backend &amp; data</b><span>REST APIs, SQLite / MySQL / SQL Server, sync, backups, audit logs</span></li>
+              <li><b>Hardware integration</b><span>RFID, turnstiles, face terminals, relays, ESP32, LED panels</span></li>
+              <li><b>Apps &amp; interfaces</b><span>Admin consoles, kiosks, PWAs, Electron and React Native apps</span></li>
+            </ul>
           </div>
         </div>
+
+        <dl class="stats" aria-label="Portfolio at a glance">
+          <div class="stat reveal"><dt>Featured systems</dt><dd data-count="6">6</dd></div>
+          <div class="stat reveal" style="--d:.06s"><dt>Apps in the gym platform</dt><dd data-count="6">6</dd></div>
+          <div class="stat reveal" style="--d:.12s"><dt>Access device brands integrated</dt><dd data-count="4">4</dd></div>
+          <div class="stat reveal" style="--d:.18s"><dt>Earlier projects</dt><dd data-count="4">4</dd></div>
+        </dl>
       </div>
+    </section>
 
-      <!-- RIGHT: bio only -->
-      <div class="pr">
-        <p class="pt sa-fade-up" style="--sd:.08s">I'm a full-stack application developer with a strong focus on backend engineering — building robust APIs, database architectures, and server-side systems that power seamless digital experiences.</p>
-        <p class="pt sa-fade-up" style="--sd:.16s">On the backend I work with <strong>Node.js</strong>, <strong>PHP</strong>, <strong>C#</strong>, <strong>MySQL</strong>, and <strong>SSMS</strong> — designing RESTful APIs, managing relational databases, and developing scalable server logic. I'm equally comfortable on the frontend, crafting interactive interfaces with React, Vue, and modern JavaScript.</p>
-      </div>
+    <!-- ============ FEATURED SYSTEMS ============ -->
+    <section class="section systems" id="systems" aria-labelledby="systems-title">
+      <div class="wrap">
+        <p class="kicker reveal"><span>02</span> Featured systems</p>
+        <h2 class="section__title reveal" id="systems-title">Systems I've built, <em>biggest first.</em></h2>
 
-    </div>
-    <!-- horizontal rule that draws in on scroll -->
-    <div class="sa-line"></div>
-  </section>
+        <!-- Flagship -->
+        <article class="flagship" aria-labelledby="fe-title" style="--hue:#ff4b3e">
+          <div class="flagship__head">
+            <div class="flagship__intro">
+              <p class="tagline reveal"><span class="live"><span class="led"></span>Live</span> Flagship &middot; running at real gym branches</p>
+              <h3 class="flagship__title reveal" id="fe-title">Fitness Exclusive<br><span>Gym &amp; Sports Management System</span></h3>
+              <p class="flagship__desc reveal">
+                A multi-branch system for a gym and sports facility. It runs the front desk, the gates, the courts
+                and the money: RFID and Face ID entry with anti-passback, court bookings and day passes, classes,
+                POS with receipts, online registration with payments, and a cloud portal that keeps every branch
+                in sync. If the internet goes down, each branch keeps running offline.
+              </p>
+              <ul class="tags reveal" role="list" aria-label="Tech stack">
+                <li>PowerShell server</li><li>SQLite</li><li>HTML / CSS / JS</li><li>Cloudflare Workers</li><li>Arduino C++ (ESP32)</li><li>Python</li>
+              </ul>
+              <p class="links reveal">
+                <a class="link" href="https://github.com/florendojohnlloyd/jaloy-fitness-system" target="_blank" rel="noopener">Public Node.js edition on GitHub<span class="sr-only"> (opens in a new tab)</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              </p>
+            </div>
 
-  <!-- SKILLS & TOOLS -->
-  <section id="skills" class="psec psec--skills">
-    <div class="pw pw--full">
-      <div class="ptag sa-fade-up">03 / SKILLS &amp; TOOLS</div>
-      <h2 class="ph2 sa-fade-up" style="--sd:.08s;margin-bottom:52px">Technologies<br>I work with.</h2>
-
-      <!-- ALL SKILLS — single carousel -->
-      <div class="sk-carousel-group sa-fade-up" style="--sd:.12s">
-        <div class="sk-carousel" data-active="9">
-
-          <!-- FRONTEND -->
-          <div class="sk-card" data-color="#E44D26" data-cat="FRONTEND">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" fill="#E44D26"/></svg></div>
-            <div class="sk-card-name">HTML5</div>
-            <div class="sk-card-tag">MARKUP</div>
-          </div>
-          <div class="sk-card" data-color="#264DE4" data-cat="FRONTEND">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.003-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53z" fill="#264DE4"/></svg></div>
-            <div class="sk-card-name">CSS3</div>
-            <div class="sk-card-tag">STYLES</div>
-          </div>
-          <div class="sk-card" data-color="#F7DF1E" data-cat="FRONTEND">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#F7DF1E"/><path d="M6 17.5c.4.7.9 1.2 1.8 1.2 1 0 1.6-.5 1.6-1.2 0-.8-.6-1.1-1.7-1.6l-.6-.2C5.3 15 4.5 14 4.5 12.5c0-1.6 1.2-2.8 3.2-2.8 1.4 0 2.4.5 3 1.5l-1.6 1c-.4-.6-.8-.9-1.4-.9s-1 .3-1 .9c0 .6.4.9 1.3 1.3l.6.2c2.1.9 2.9 1.9 2.9 3.4 0 2-1.5 3-3.7 3-2 0-3.4-.9-4-2.3zm8.7.2c.4.7.9 1.3 1.8 1.3 1 0 1.5-.5 1.5-2.4V9.8h2v6.9c0 3.2-1.9 4.7-4.6 4.7-2.4 0-3.9-1.3-4.6-2.8z" fill="#000"/></svg></div>
-            <div class="sk-card-name">JavaScript</div>
-            <div class="sk-card-tag">SCRIPTING</div>
-          </div>
-          <div class="sk-card" data-color="#3178C6" data-cat="FRONTEND">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#3178C6"/><path d="M3 15.5v-2h9.5v2H9.5v7H7.5v-7zm9.5-2h4.7c2.2 0 3.8 1.3 3.8 3.4 0 2.2-1.6 3.4-3.8 3.4h-2.7v2.2h-2zm2 5h2.5c1 0 1.8-.5 1.8-1.6s-.8-1.6-1.8-1.6H14.5z" fill="#fff"/></svg></div>
-            <div class="sk-card-name">TypeScript</div>
-            <div class="sk-card-tag">TYPED JS</div>
-          </div>
-          <div class="sk-card" data-color="#61DAFB" data-cat="FRONTEND">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2" fill="#61DAFB"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" stroke-width="1.3"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" stroke-width="1.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" fill="none" stroke="#61DAFB" stroke-width="1.3" transform="rotate(120 12 12)"/></svg></div>
-            <div class="sk-card-name">React</div>
-            <div class="sk-card-tag">UI LIBRARY</div>
-          </div>
-          <div class="sk-card" data-color="#41B883" data-cat="FRONTEND">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><path d="M24 1.61h-9.94L12 5.16 9.94 1.61H0l12 20.78zm-12 15.2L5.16 3.5h3.1L12 8.9l3.74-5.4h3.1z" fill="#41B883"/></svg></div>
-            <div class="sk-card-name">Vue.js</div>
-            <div class="sk-card-tag">FRAMEWORK</div>
+            <!-- CSS mock: gate monitor -->
+            <div class="gate reveal" style="--d:.1s" role="img" aria-label="Illustration of the gate monitor: a live feed of card, face and QR entries with granted and denied results">
+              <div class="gate__bar"><span class="gate__title">Gate monitor</span><span class="gate__pill"><span class="led"></span>4 devices online</span></div>
+              <ul class="gate__feed">
+                <li class="ok"><span class="ic">RFID</span><span class="who">Card &bull;&bull;&bull;&bull; 4F2A<small>Turnstile 1 &middot; time in</small></span><span class="res">Granted</span></li>
+                <li class="ok"><span class="ic">FACE</span><span class="who">Face match<small>Lobby terminal &middot; time in</small></span><span class="res">Granted</span></li>
+                <li class="ok"><span class="ic">QR</span><span class="who">Court group pass<small>Turnstile 2 &middot; counted entry</small></span><span class="res">Granted</span></li>
+                <li class="warn"><span class="ic">RFID</span><span class="who">Card &bull;&bull;&bull;&bull; 4F2A<small>Tapped again &middot; anti-passback</small></span><span class="res">Held</span></li>
+                <li class="no"><span class="ic">RFID</span><span class="who">Card &bull;&bull;&bull;&bull; 91C0<small>Plan expired</small></span><span class="res">Denied</span></li>
+              </ul>
+              <div class="gate__flow" aria-hidden="true">
+                <span class="node">Devices</span><i></i><span class="node node--hi">Branch server</span><i></i><span class="node">Cloud portal</span>
+              </div>
+            </div>
           </div>
 
-          <!-- BACKEND -->
-          <div class="sk-card" data-color="#539E43" data-cat="BACKEND">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><path d="M12 1.85C6.26 1.85 1.6 4.28 1.6 7.3v9.4c0 3.02 4.66 5.45 10.4 5.45s10.4-2.43 10.4-5.45V7.3c0-3.02-4.66-5.45-10.4-5.45zm6.4 9.2c0 1.38-2.87 2.5-6.4 2.5s-6.4-1.12-6.4-2.5V8.92c1.4.96 3.8 1.58 6.4 1.58s5-.62 6.4-1.58zm0 5c0 1.38-2.87 2.5-6.4 2.5s-6.4-1.12-6.4-2.5v-2.13c1.4.96 3.8 1.58 6.4 1.58s5-.62 6.4-1.58zM12 9c-3.53 0-6.4-1.12-6.4-2.5S8.47 4 12 4s6.4 1.12 6.4 2.5S15.53 9 12 9z" fill="#539E43"/></svg></div>
-            <div class="sk-card-name">Node.js</div>
-            <div class="sk-card-tag">RUNTIME</div>
-          </div>
-          <div class="sk-card" data-color="#777BB3" data-cat="BACKEND">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="#777BB3"/><text x="12" y="16" text-anchor="middle" font-size="8" font-weight="900" font-family="monospace" fill="#fff">PHP</text></svg></div>
-            <div class="sk-card-name">PHP</div>
-            <div class="sk-card-tag">SERVER</div>
-          </div>
-          <div class="sk-card" data-color="#00aff0" data-cat="BACKEND">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#00618A" fill-opacity="0.5"/><path d="M5 8h14M5 12h14M5 16h9" stroke="#00aff0" stroke-width="1.8" stroke-linecap="round"/><circle cx="19" cy="16" r="2.5" fill="#00aff0"/></svg></div>
-            <div class="sk-card-name">MySQL</div>
-            <div class="sk-card-tag">DATABASE</div>
-          </div>
-          <div class="sk-card" data-color="#CC2927" data-cat="BACKEND">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#CC2927" fill-opacity="0.35"/><path d="M5 7h14M5 11h14M5 15h9" stroke="#ff6060" stroke-width="1.8" stroke-linecap="round"/><circle cx="18.5" cy="15" r="2.5" fill="#CC2927"/></svg></div>
-            <div class="sk-card-name">SSMS</div>
-            <div class="sk-card-tag">DATABASE</div>
-          </div>
-          <div class="sk-card" data-color="#9B4F96" data-cat="BACKEND">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#9B4F96" fill-opacity="0.5"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="900" font-family="Inter,sans-serif" fill="#e2b0e8">C#</text></svg></div>
-            <div class="sk-card-name">C#</div>
-            <div class="sk-card-tag">LANGUAGE</div>
-          </div>
-          <div class="sk-card" data-color="#5a9fd4" data-cat="BACKEND">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#5a9fd4" fill-opacity="0.3"/><path d="M6 12h9M12 8l4 4-4 4" stroke="#5a9fd4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="12" r="1.8" fill="#5a9fd4"/></svg></div>
-            <div class="sk-card-name">REST API</div>
-            <div class="sk-card-tag">PROTOCOL</div>
+          <ul class="caps" role="list" aria-label="What the system does">
+            <li class="reveal"><b>Gate access</b>RFID and Face ID entry with anti-passback</li>
+            <li class="reveal"><b>Devices</b>FCARD turnstiles, Hikvision face terminals, Anviz door terminals, ESP32 RFID / relay doors</li>
+            <li class="reveal"><b>Front desk</b>Members, renewals, POS and receipts, classes, day passes</li>
+            <li class="reveal"><b>Courts</b>Court bookings and counted QR passes for players and spectators</li>
+            <li class="reveal"><b>Cloud</b>Multi-branch sync, encrypted backups, audit log</li>
+            <li class="reveal"><b>Resilience</b>Offline fallback: each branch keeps working without internet</li>
+          </ul>
+
+          <h4 class="sub__title reveal">The platform: six apps and portals</h4>
+          <div class="apps">
+            <!-- Cloud Admin Portal -->
+            <article class="app app--wide reveal" aria-labelledby="app-portal">
+              <div class="mock mock--portal" aria-hidden="true">
+                <div class="mp__side"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="mp__main">
+                  <div class="mp__top"><b>Overview</b><span class="mp__branches"><em>All branches</em></span><span class="mp__theme"><i></i></span></div>
+                  <div class="mp__kpis"><span><small>Check-ins</small><i style="--w:70%"></i></span><span><small>Payments</small><i style="--w:55%"></i></span><span><small>Registrations</small><i style="--w:38%"></i></span></div>
+                  <div class="mp__chart"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:66%"></i><i style="--h:90%"></i><i style="--h:72%"></i><i style="--h:58%"></i><i style="--h:84%"></i><i style="--h:68%"></i></div>
+                  <div class="mp__alert"><span class="led led--warn"></span>At-risk members &middot; reminders</div>
+                </div>
+              </div>
+              <div class="app__body">
+                <p class="app__tag">Cloudflare Workers &middot; PWA</p>
+                <h5 id="app-portal">Cloud Admin Portal</h5>
+                <p>One portal for every branch: overview dashboard, members, payments, reports, registrations, branches, passes, backups and user accounts. At-risk member alerts and reminders, dark and light theme, installable on iPhone and Android.</p>
+              </div>
+            </article>
+
+            <!-- Online Registration -->
+            <article class="app reveal" aria-labelledby="app-reg">
+              <div class="mock mock--reg" aria-hidden="true">
+                <div class="mr__card">
+                  <b>Join online</b>
+                  <i class="f"></i><i class="f"></i><i class="f f--s"></i>
+                  <div class="mr__pay"><span class="on">PayMongo</span><span>GCash</span></div>
+                  <span class="mr__btn">Submit</span>
+                </div>
+                <div class="mr__mail">Email sent</div>
+              </div>
+              <div class="app__body">
+                <p class="app__tag">Cloudflare &middot; PayMongo &middot; Brevo</p>
+                <h5 id="app-reg">Online Registration Website</h5>
+                <p>Members sign up online and pay by PayMongo or manual GCash with a reference number and screenshot. Brevo sends the emails; cashiers approve in their own tab.</p>
+              </div>
+            </article>
+
+            <!-- Member PWA -->
+            <article class="app reveal" aria-labelledby="app-member">
+              <div class="mock mock--phone" aria-hidden="true">
+                <div class="ph">
+                  <div class="ph__notch"></div>
+                  <div class="ph__card"><small>Membership</small><b>Active</b><i></i></div>
+                  <div class="ph__qr"></div>
+                  <div class="ph__row"><span></span><span></span></div>
+                </div>
+              </div>
+              <div class="app__body">
+                <p class="app__tag">PWA</p>
+                <h5 id="app-member">Member PWA</h5>
+                <p>Members check their membership and passes on their phone, installed from the browser.</p>
+              </div>
+            </article>
+
+            <!-- Kiosk -->
+            <article class="app reveal" aria-labelledby="app-kiosk">
+              <div class="mock mock--kiosk" aria-hidden="true">
+                <div class="mk__screen">
+                  <div class="mk__ring"><i></i></div>
+                  <b>Tap your card</b>
+                  <small>or look at the camera &middot; scan your QR pass</small>
+                </div>
+                <div class="mk__stand"></div>
+              </div>
+              <div class="app__body">
+                <p class="app__tag">Touch kiosk</p>
+                <h5 id="app-kiosk">Self Check-in Kiosk</h5>
+                <p>Members tap a card or use their face; visitors scan QR passes. The result shows on screen right away.</p>
+              </div>
+            </article>
+
+            <!-- Staff console -->
+            <article class="app reveal" aria-labelledby="app-console">
+              <div class="mock mock--console" aria-hidden="true">
+                <div class="mc__tabs"><span class="on">Members</span><span>Payments</span><span>Bookings</span><span>Reports</span><span>Devices</span></div>
+                <div class="mc__rows"><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="app__body">
+                <p class="app__tag">Gym PC app</p>
+                <h5 id="app-console">Staff Admin Console</h5>
+                <p>The front-desk app on the gym PC: members, payments, bookings, reports and device setup.</p>
+              </div>
+            </article>
+
+            <!-- Court QR passes -->
+            <article class="app app--wide app--full reveal" aria-labelledby="app-court">
+              <div class="mock mock--ticket" aria-hidden="true">
+                <div class="mt">
+                  <div class="mt__qr"></div>
+                  <div class="mt__info"><small>Court pass</small><b>Players + spectators</b><span class="mt__count"><i style="--w:60%"></i></span><small>One QR, counted entries</small></div>
+                </div>
+              </div>
+              <div class="app__body">
+                <p class="app__tag">Turnstile &middot; face terminal</p>
+                <h5 id="app-court">Court Booking QR Passes</h5>
+                <p>One counted QR for a whole booking, players and spectators, accepted at the turnstile and the face terminal.</p>
+              </div>
+            </article>
           </div>
 
-          <!-- CREATIVE & 3D -->
-          <div class="sk-card" data-color="#049EF4" data-cat="CREATIVE">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><path d="M0 0l6 24 18-12zm8.8 4l-1.6 6.4 6.4-4.27zm-1.07 8l1.6-6.4-5.6 3.73zm4.27-2.67L8 16l7.2-4.8zm1.07-4.26L6.4 9.33l7.2-4.8z" fill="#049EF4"/></svg></div>
-            <div class="sk-card-name">Three.js</div>
-            <div class="sk-card-tag">3D ENGINE</div>
+          <div class="flagship__media">
+            <figure class="photo reveal">
+              <img src="assets/gym-floor.jpg" width="893" height="508" loading="lazy" alt="Fitness Exclusive gym floor with treadmills and weight machines">
+              <figcaption>The gym floor</figcaption>
+            </figure>
+            <figure class="photo reveal" style="--d:.06s">
+              <img src="assets/gym-court.jpg" width="893" height="505" loading="lazy" alt="Fitness Exclusive indoor multi-sports court with a wooden floor">
+              <figcaption>Multi-sports courts</figcaption>
+            </figure>
+            <div class="flows reveal" style="--d:.12s">
+              <p class="flows__title">System flow charts</p>
+              <a href="assets/flow-front-desk.jpg" target="_blank" rel="noopener"><img src="assets/flow-front-desk.jpg" loading="lazy" width="1100" height="1311" alt=""><span>Front desk<span class="sr-only"> flow chart (opens in a new tab)</span></span></a>
+              <a href="assets/flow-tickets.jpg" target="_blank" rel="noopener"><img src="assets/flow-tickets.jpg" loading="lazy" width="1000" height="1500" alt=""><span>Court tickets<span class="sr-only"> flow chart (opens in a new tab)</span></span></a>
+              <a href="assets/flow-registration.jpg" target="_blank" rel="noopener"><img src="assets/flow-registration.jpg" loading="lazy" width="1000" height="1805" alt=""><span>Registration<span class="sr-only"> and payment flow chart (opens in a new tab)</span></span></a>
+            </div>
           </div>
-          <div class="sk-card" data-color="#0AE448" data-cat="CREATIVE">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0AE448" fill-opacity="0.2"/><path d="M4 12h13M14 8l4 4-4 4" stroke="#0AE448" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="12" r="2" fill="#0AE448"/></svg></div>
-            <div class="sk-card-name">GSAP</div>
-            <div class="sk-card-tag">ANIMATION</div>
-          </div>
-          <div class="sk-card" data-color="#7ab8ff" data-cat="CREATIVE">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#7ab8ff" fill-opacity="0.18"/><text x="12" y="15.5" text-anchor="middle" font-size="7" font-weight="800" font-family="monospace" fill="#7ab8ff">WebGL</text></svg></div>
-            <div class="sk-card-name">WebGL</div>
-            <div class="sk-card-tag">GRAPHICS</div>
-          </div>
-          <div class="sk-card" data-color="#E87D0D" data-cat="CREATIVE">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><path d="M12.17 12.08l2.65 2.84L12 17.01l-2.82-2.09 2.99-2.84zm0 0L9.51 9.25 12 7.16l2.82 2.09-2.65 2.83zM5.02 14.92l2.66-2.84-2.66-2.83-3.6 2.92 3.6 2.75zm13.96 0l2.6-2.75-3.6-2.92-2.66 2.84 3.66 2.83zm-6.81 4.01L9.34 21.84 12 24l2.66-2.16-2.49-2.91zM12 .08L9.34 2.23l2.83 2.75 2.49-2.75z" fill="#E87D0D"/></svg></div>
-            <div class="sk-card-name">Blender</div>
-            <div class="sk-card-tag">3D MODELLING</div>
-          </div>
+        </article>
 
-          <!-- TOOLS -->
-          <div class="sk-card" data-color="#F05032" data-cat="TOOLS">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><path d="M23.55 10.93L13.07.45a1.55 1.55 0 0 0-2.19 0L8.71 2.63l2.76 2.76a1.84 1.84 0 0 1 2.33 2.34l2.66 2.66a1.84 1.84 0 1 1-1.1 1.7 1.84 1.84 0 0 1 .5-.38l-2.48-2.48v6.24a1.84 1.84 0 1 1-1.51.03V9.03a1.84 1.84 0 0 1-1-2.43L8.1 3.82.45 11.39a1.55 1.55 0 0 0 0 2.19l10.48 10.48a1.55 1.55 0 0 0 2.19 0l10.43-10.43a1.55 1.55 0 0 0 0-2.19" fill="#F05032"/></svg></div>
-            <div class="sk-card-name">Git</div>
-            <div class="sk-card-tag">VERSION CONTROL</div>
-          </div>
-          <div class="sk-card" data-color="#F24E1E" data-cat="TOOLS">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><path d="M15.85 8.98h-4.59V0h4.59c2.48 0 4.49 2.01 4.49 4.49S18.33 8.98 15.85 8.98zm-3.1-1.47h3.12a3.02 3.02 0 0 0 0-6.04h-3.12zm-5.35 14.5H3.27V16.9h4.12a2.87 2.87 0 0 1 0 5.74zm-3.06-1.47h3.06a1.4 1.4 0 0 0 0-2.8H4.34zm1.02-5.88H3.27V8.98h2.07a2.87 2.87 0 0 1 0 5.74zm-1.02-4.27v2.8h1.02a1.4 1.4 0 0 0 0-2.8zm11.88 5.75H8.56V8.98h7.63a4.49 4.49 0 0 1 0 8.98zm-6.16-1.47h6.16a3.02 3.02 0 0 0 0-6.04H9.03z" fill="#F24E1E"/></svg></div>
-            <div class="sk-card-name">Figma</div>
-            <div class="sk-card-tag">DESIGN</div>
-          </div>
-          <div class="sk-card" data-color="#007ACC" data-cat="TOOLS">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><path d="M23.15 2.59L18.21.21a1.49 1.49 0 0 0-1.7.29l-9.46 8.63-4.12-3.13a1 1 0 0 0-1.28.06L.33 7.26a1 1 0 0 0 0 1.48L3.9 12 .33 15.26a1 1 0 0 0 0 1.48l1.32 1.21a1 1 0 0 0 1.28.06l4.12-3.13 9.46 8.63a1.49 1.49 0 0 0 1.7.29l4.94-2.38A1.5 1.5 0 0 0 24 19.96V4.04a1.5 1.5 0 0 0-.85-1.45zM18 16.76L10.83 12 18 7.24v9.52z" fill="#007ACC"/></svg></div>
-            <div class="sk-card-name">VS Code</div>
-            <div class="sk-card-tag">EDITOR</div>
-          </div>
-          <div class="sk-card" data-color="#e0e0e0" data-cat="TOOLS">
-            <div class="sk-card-icon"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.7.8.58A12 12 0 0 0 24 12C24 5.37 18.63 0 12 0z" fill="#e0e0e0"/></svg></div>
-            <div class="sk-card-name">GitHub</div>
-            <div class="sk-card-tag">HOSTING</div>
-          </div>
+        <!-- Other featured -->
+        <div class="projects">
 
+          <!-- LigaControl -->
+          <article class="proj proj--wide reveal" aria-labelledby="liga-title" style="--hue:#ffbf2e">
+            <div class="proj__media proj__media--shots">
+              <img class="shot shot--main" src="assets/liga-control-panel.jpg" width="1400" height="787" loading="lazy" alt="LigaControl operator control panel with score, fouls, shot clock and buzzer buttons">
+              <img class="shot shot--float" src="assets/liga-scoreboard.jpg" width="1100" height="618" loading="lazy" alt="LigaControl scoreboard display with game clock and shot clock">
+            </div>
+            <div class="proj__body">
+              <p class="app__tag">Electron &middot; React &middot; TypeScript</p>
+              <h3 id="liga-title">LigaControl</h3>
+              <p class="proj__sub">Basketball scoreboard &amp; relay control</p>
+              <p>A game-day system for leagues: live scoring, fouls, timers and box scores, tournament brackets and rosters. It feeds an OBS overlay and a mobile viewer opened by QR, drives a USB relay for the buzzer and siren, and plays to LED media players and shot-clock panels. Role-based login and a REST API.</p>
+              <ul class="tags" role="list" aria-label="Tech stack"><li>Electron</li><li>React</li><li>TypeScript</li><li>Express</li><li>WebSocket</li><li>Playwright</li><li>Python / Flask relay server</li><li>MQTT</li><li>Web Serial</li></ul>
+              <p class="links">
+                <a class="link" href="https://relay-web-console.vercel.app" target="_blank" rel="noopener">Relay web console<span class="sr-only"> (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                <a class="link" href="https://github.com/florendojohnlloyd/basketball-scoreboard" target="_blank" rel="noopener">GitHub<span class="sr-only"> repository (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              </p>
+            </div>
+          </article>
+
+          <!-- TechSupport -->
+          <article class="proj reveal" aria-labelledby="ts-title" style="--hue:#4c8dff">
+            <div class="proj__media proj__media--phones">
+              <img src="assets/techsupport-schedule.jpg" width="320" height="658" loading="lazy" alt="TechSupport app field engineer schedule screen">
+              <img src="assets/techsupport-workorder.jpg" width="320" height="658" loading="lazy" alt="TechSupport app work order with parts and budget requests">
+            </div>
+            <div class="proj__body">
+              <p class="app__tag">React Native &middot; Expo &middot; for ES Print</p>
+              <h3 id="ts-title">TechSupport Workflow App</h3>
+              <p>A three-role ticket workflow for Support desk, Branch Manager and Field Engineer: approvals, escalation and onsite service, activity timelines, printable and shareable service reports, and location capture for engineers in the field.</p>
+              <p class="links"><a class="link" href="https://github.com/florendojohnlloyd/TechSupportApp" target="_blank" rel="noopener">GitHub<span class="sr-only"> repository (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+            </div>
+          </article>
+
+          <!-- E-Signature -->
+          <article class="proj reveal" aria-labelledby="es-title" style="--hue:#a78bfa">
+            <div class="proj__media" aria-hidden="true">
+              <div class="mock--sign">
+                <div class="ms__doc">
+                  <i class="l"></i><i class="l"></i><i class="l l--s"></i>
+                  <svg class="ms__sig" viewBox="0 0 220 70"><path d="M8 50c16-30 24-38 30-32s-10 36 2 34 18-40 26-36-6 30 4 30 14-22 22-20 0 16 10 14 16-14 30-12 30 2 46-2"/></svg>
+                  <span class="ms__line">Signed</span>
+                </div>
+                <div class="ms__token"><span class="led"></span>Link expires in 72 h</div>
+              </div>
+            </div>
+            <div class="proj__body">
+              <p class="app__tag">Node.js on Vercel &middot; Brevo &middot; Upstash Redis</p>
+              <h3 id="es-title">E-Signature Service</h3>
+              <p>Pairs with the TechSupport app. Serverless signing links with a 72-hour token expiry, a public signing page and email delivery.</p>
+            </div>
+          </article>
+
+          <!-- Document Access -->
+          <article class="proj reveal" aria-labelledby="da-title" style="--hue:#2dd4bf">
+            <div class="proj__media" aria-hidden="true">
+              <div class="mock--docs">
+                <div class="md__side"><b>Folders</b><i class="on"></i><i></i><i></i></div>
+                <div class="md__main">
+                  <div class="md__top"><span class="md__role">Manager</span><span class="md__up">Upload</span></div>
+                  <div class="md__row"><i class="pdf"></i><span></span><em>Preview</em></div>
+                  <div class="md__row"><i></i><span></span><em>Preview</em></div>
+                  <div class="md__row"><i class="pdf"></i><span></span><em>Preview</em></div>
+                  <div class="md__audit">Audit log &middot; row-level security</div>
+                </div>
+              </div>
+            </div>
+            <div class="proj__body">
+              <p class="app__tag">Next.js 14 &middot; TypeScript &middot; Supabase &middot; Tailwind &middot; Vercel</p>
+              <h3 id="da-title">Document Access System</h3>
+              <p>Secure document management with Manager and User roles: upload, preview, folders, an audit log, row-level security in the database, and dark mode.</p>
+              <p class="links"><a class="link" href="https://github.com/florendojohnlloyd/document-access-app" target="_blank" rel="noopener">GitHub<span class="sr-only"> repository (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+            </div>
+          </article>
+
+          <!-- Photobooth -->
+          <article class="proj reveal" aria-labelledby="pb-title" style="--hue:#ff7ab6">
+            <div class="proj__media" aria-hidden="true">
+              <div class="mock--booth">
+                <div class="mb__strip"><i></i><i></i><i></i><span>ESPRINT</span></div>
+                <div class="mb__cam"><span class="mb__count">3</span><small>Smile</small></div>
+              </div>
+            </div>
+            <div class="proj__body">
+              <p class="app__tag">Node.js, no dependencies &middot; HTML / CSS / JS</p>
+              <h3 id="pb-title">Esprint Photobooth</h3>
+              <p>An offline webcam photobooth for events: countdown, strip and grid layouts, filters and branded frames, silent kiosk printing and a gallery.</p>
+            </div>
+          </article>
         </div>
-        <div class="sk-carousel-nav">
-          <button class="sk-nav-btn sk-prev" aria-label="Previous">&#8592;</button>
-          <div class="sk-dots"></div>
-          <button class="sk-nav-btn sk-next" aria-label="Next">&#8594;</button>
+
+        <!-- Smaller work -->
+        <h3 class="sub__title sub__title--lg reveal">Smaller work</h3>
+        <div class="minis">
+          <a class="mini mini--img reveal" href="assets/door-access-wiring.jpg" target="_blank" rel="noopener">
+            <img src="assets/door-access-wiring.jpg" width="1400" height="993" loading="lazy" alt="Wiring diagram: card reader, power supply, exit button and magnetic lock">
+            <span class="mini__body"><b>Door Access Lock</b><span>Wiring and documentation for a reader, power supply, exit button and maglock.<span class="sr-only"> Opens the diagram in a new tab.</span></span></span>
+          </a>
+          <div class="mini reveal" style="--d:.05s">
+            <div class="mini__art mini__art--gantt" aria-hidden="true"><i style="--s:0%;--w:40%"></i><i style="--s:20%;--w:35%"></i><i style="--s:45%;--w:30%"></i><i style="--s:60%;--w:38%"></i></div>
+            <span class="mini__body"><b>Timetable &amp; Gantt generators</b><span>Project schedules built automatically with PowerShell (Excel COM) and Python.</span></span>
+          </div>
+          <div class="mini reveal" style="--d:.1s">
+            <div class="mini__art mini__art--deck" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="mini__body"><b>Scoreboard costing &amp; deck</b><span>Project costing and a presentation deck for a scoreboard install.</span></span>
+          </div>
+          <div class="mini reveal" style="--d:.15s">
+            <div class="mini__art mini__art--sheet" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <span class="mini__body"><b>Transmittal sheet template</b><span>A reusable transmittal template for sending documents.</span></span>
+          </div>
         </div>
       </div>
+    </section>
 
-    </div>
-    <div class="sa-line"></div>
-  </section>
-
-  <!-- WORK -->
-  <section id="work" class="psec psec--b">
-    <div class="pw">
-      <div class="phead">
-        <div>
-          <div class="ptag sa-fade-up">02 / WORK</div>
-          <h2 class="ph2 sa-fade-up" style="--sd:.1s">Featured<br>Projects</h2>
+    <!-- ============ EARLIER ============ -->
+    <section class="section earlier" id="earlier" aria-labelledby="earlier-title">
+      <div class="wrap">
+        <p class="kicker reveal"><span>03</span> Earlier projects</p>
+        <h2 class="section__title reveal" id="earlier-title">Where it <em>started.</em></h2>
+        <div class="older">
+          <article class="old reveal">
+            <div class="old__img"><img src="assets/icds.jpg" width="1200" height="608" loading="lazy" alt="ICDS sign-in screen"></div>
+            <div class="old__body">
+              <span class="old__year">2023</span>
+              <h3>ICDS</h3>
+              <p>Inventory Control &amp; Data System</p>
+              <a class="link" href="http://icds.runasp.net/Login.aspx" target="_blank" rel="noopener">Open<span class="sr-only"> ICDS (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </article>
+          <article class="old reveal" style="--d:.05s">
+            <div class="old__img"><img src="assets/frp.jpg" width="1200" height="615" loading="lazy" alt="FRP XML Converter home screen"></div>
+            <div class="old__body">
+              <span class="old__year">2024</span>
+              <h3>FRP XML Converter</h3>
+              <p>ASP.NET web application</p>
+              <a class="link" href="http://frpxmlconverter.runasp.net/" target="_blank" rel="noopener">Open<span class="sr-only"> FRP XML Converter (opens in a new tab)</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+          </article>
+          <article class="old reveal" style="--d:.1s">
+            <div class="old__img old__img--light"><img src="assets/skrs.jpg" width="827" height="350" loading="lazy" alt="SKRS desktop log-on window"></div>
+            <div class="old__body">
+              <span class="old__year">2025</span>
+              <h3>SKRS</h3>
+              <p>Stock Registry System &middot; VB.NET</p>
+            </div>
+          </article>
+          <article class="old reveal" style="--d:.15s">
+            <div class="old__img old__img--type" aria-hidden="true"><span>TBSS</span></div>
+            <div class="old__body">
+              <span class="old__year">2025</span>
+              <h3>TBSS</h3>
+              <p>Treasury Bond Subscription System</p>
+            </div>
+          </article>
         </div>
-        <a href="#" class="va sa-fade-up" style="--sd:.2s">VIEW ALL →</a>
       </div>
-      <div class="prows">
-        <a class="prow sa-row" href="http://icds.runasp.net/Login.aspx" target="_blank" rel="noopener" tabindex="0">
-          <span class="pn">01</span>
-          <div class="pi"><div class="pname">ICDS</div><div class="psub">INVENTORY CONTROL & DATA SYSTEM</div></div>
-          <span class="pyr">2023</span>
-          <div class="pth td"></div>
-        </a>
-        <a class="prow sa-row" href="http://frpxmlconverter.runasp.net/" target="_blank" rel="noopener" tabindex="0" style="--sd:.12s">
-          <span class="pn">02</span>
-          <div class="pi"><div class="pname">FRP XML Converter</div><div class="psub">ASP.NET WEB APPLICATION</div></div>
-          <span class="pyr">2024</span>
-          <div class="pth te"></div>
-        </a>
-        <a class="prow sa-row" href="SKRS/SKRS_PROD_2.0/Release/setup.exe" download tabindex="0" style="--sd:.18s">
-          <span class="pn">03</span>
-          <div class="pi"><div class="pname">SKRS</div><div class="psub">STOCK REGISTRY SYSTEM · VB.NET</div></div>
-          <span class="pyr">2025</span>
-          <div class="pth tf"></div>
-        </a>
-        <div class="prow sa-row" tabindex="0" style="--sd:.24s">
-          <span class="pn">04</span>
-          <div class="pi"><div class="pname">TBSS</div><div class="psub">TREASURY BOND SUBSCRIPTION SYSTEM</div></div>
-          <span class="pyr">2025</span>
-          <div class="pth tg"></div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section class="section stack" id="stack" aria-labelledby="stack-title">
+      <div class="wrap">
+        <p class="kicker reveal"><span>04</span> Skills &amp; stack</p>
+        <h2 class="section__title reveal" id="stack-title">The tools I <em>ship with.</em></h2>
+        <div class="stack__grid">
+          <div class="group reveal"><h3>Backend &amp; data</h3><ul role="list"><li>Node.js</li><li>PHP</li><li>C#</li><li>PowerShell</li><li>Python / Flask</li><li>Express</li><li>REST API</li><li>WebSocket</li><li>MySQL</li><li>SQL Server (SSMS)</li><li>SQLite</li><li>Supabase</li></ul></div>
+          <div class="group reveal" style="--d:.05s"><h3>Front end &amp; apps</h3><ul role="list"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Vue</li><li>Next.js</li><li>React Native / Expo</li><li>Electron</li><li>Tailwind</li></ul></div>
+          <div class="group reveal" style="--d:.1s"><h3>Cloud &amp; delivery</h3><ul role="list"><li>Cloudflare Workers</li><li>Vercel</li><li>Upstash Redis</li><li>Brevo</li><li>Git</li><li>GitHub</li><li>Playwright</li></ul></div>
+          <div class="group reveal" style="--d:.15s"><h3>Hardware</h3><ul role="list"><li>Arduino / ESP32</li><li>RFID</li><li>Turnstile controllers</li><li>Face terminals</li><li>USB relays</li><li>MQTT</li><li>Web Serial</li><li>LED panels</li></ul></div>
+          <div class="group reveal" style="--d:.2s"><h3>Creative &amp; tools</h3><ul role="list"><li>Three.js</li><li>GSAP</li><li>WebGL</li><li>Blender</li><li>Figma</li><li>VS Code</li></ul></div>
         </div>
       </div>
-    </div>
-    <div class="sa-line"></div>
-  </section>
+    </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="psec psec--c">
-    <div class="pw pw--cen">
-      <div class="ptag sa-fade-up" style="justify-content:center">04 / CONTACT</div>
-      <h2 class="cth2 sa-split-h2">Let's create<br>something<br>amazing.</h2>
-      <p class="pt sa-fade-up" style="text-align:center;max-width:340px;margin:0 auto 40px;--sd:.18s">Have a project in mind? I'd love to hear about it.</p>
-      <a href="mailto:florendojohnlloyd@gmail.com" class="btn-ct sa-fade-up" style="--sd:.28s">GET IN TOUCH →</a>
-
-      <!-- Contact details -->
-      <div class="contact-details sa-fade-up" style="--sd:.34s">
-        <a href="tel:+639215935809" class="contact-item">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-          +63 921 593 5809
-        </a>
-        <span class="contact-divider">·</span>
-        <a href="mailto:florendojohnlloyd@gmail.com" class="contact-item">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="kicker reveal"><span>05</span> Contact</p>
+        <h2 class="contact__title reveal" id="contact-title">Have a system that needs to <em>work in the real world?</em></h2>
+        <a class="contact__mail reveal" href="mailto:florendojohnlloyd@gmail.com">
           florendojohnlloyd@gmail.com
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
+        <div class="contact__row reveal">
+          <a class="btn btn--ghost" href="tel:+639215935809">+63 921 593 5809</a>
+          <a class="btn btn--ghost" href="https://github.com/florendojohnlloyd" target="_blank" rel="noopener">GitHub<span class="sr-only"> profile (opens in a new tab)</span></a>
+          <button class="btn btn--ghost js-print" type="button">Print resume</button>
+        </div>
       </div>
+    </section>
+  </main>
 
-      <!-- Social links -->
-      <div class="social-links sa-fade-up" style="--sd:.38s">
-        <!-- GitHub -->
-        <a href="https://github.com/jaloydev" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-        <!-- LinkedIn -->
-        <a href="https://linkedin.com/in/jaloydev" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-        <!-- Facebook -->
-        <a href="https://facebook.com/jaloydev" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-        </a>
-        <!-- Email -->
-        <a href="mailto:florendojohnlloyd@gmail.com" class="social-link" aria-label="Email">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-        </a>
-      </div>
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>&copy; <span class="js-year">2026</span> John Lloyd Florendo &middot; JALOY</span>
+      <a href="#hero">Back to top</a>
     </div>
-  </section>
-
-  <footer>
-    <span>© 2026 JALOY. ALL RIGHTS RESERVED.</span>
-    <span>CREATIVE DEVELOPER</span>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="script3.js"></script>
+  <!-- ============ PRINT-ONLY CV ============ -->
+  <section class="cv" aria-hidden="true">
+    <header class="cv__head">
+      <div>
+        <h1>John Lloyd Florendo</h1>
+        <p class="cv__role">Application Developer &middot; Full stack, backend focus &middot; Philippines</p>
+      </div>
+      <p class="cv__contact">florendojohnlloyd@gmail.com<br>+63 921 593 5809<br>github.com/florendojohnlloyd<br>florendojohnlloyd.github.io</p>
+    </header>
+    <p class="cv__summary">Backend-focused full-stack developer. I build APIs, databases and admin apps, and connect them to hardware: RFID readers, turnstiles, face terminals, door controllers, relays and LED scoreboards.</p>
+    <h2>Featured systems</h2>
+    <dl class="cv__list">
+      <dt>Fitness Exclusive Gym &amp; Sports Management System <span>Live, multi-branch</span></dt>
+      <dd>RFID and Face ID gate access with anti-passback; FCARD turnstiles, Hikvision face terminals, Anviz door terminals, ESP32 relay doors; kiosk, staff console, member PWA, court QR passes, POS; online registration with PayMongo / GCash; Cloudflare cloud admin portal with multi-branch sync, encrypted backups and audit log; offline fallback. PowerShell, SQLite, JS, Cloudflare Workers, ESP32, Python.</dd>
+      <dt>LigaControl: basketball scoreboard &amp; relay control</dt>
+      <dd>Live scoring, timers, box scores, brackets, OBS overlay, QR mobile viewer, USB relay buzzer, LED panel integration. Electron, React, TypeScript, Express, WebSocket, Python / Flask.</dd>
+      <dt>TechSupport Workflow App (ES Print)</dt>
+      <dd>Three-role ticket workflow with approvals, escalation, timelines, service reports, location capture. React Native / Expo.</dd>
+      <dt>E-Signature Service</dt>
+      <dd>Signing links with 72-hour token expiry, public signing page, email delivery. Node.js on Vercel, Brevo, Upstash Redis.</dd>
+      <dt>Document Access System</dt>
+      <dd>Manager / User roles, upload, preview, folders, audit log, row-level security. Next.js 14, TypeScript, Supabase.</dd>
+      <dt>Esprint Photobooth</dt>
+      <dd>Offline event photobooth with layouts, filters, branded frames and silent kiosk printing. Node.js, HTML / CSS / JS.</dd>
+    </dl>
+    <h2>Earlier projects</h2>
+    <p class="cv__plain">ICDS Inventory Control &amp; Data System (2023) &middot; FRP XML Converter, ASP.NET (2024) &middot; SKRS Stock Registry System, VB.NET (2025) &middot; TBSS Treasury Bond Subscription System (2025)</p>
+    <h2>Skills</h2>
+    <p class="cv__plain"><b>Backend:</b> Node.js, PHP, C#, PowerShell, Python / Flask, Express, REST, WebSocket, MySQL, SQL Server, SQLite, Supabase.
+      <b>Front end:</b> HTML, CSS, JavaScript, TypeScript, React, Vue, Next.js, React Native / Expo, Electron.
+      <b>Cloud:</b> Cloudflare Workers, Vercel, Git, GitHub. <b>Hardware:</b> Arduino / ESP32, RFID, turnstiles, face terminals, relays, MQTT, Web Serial.
+      <b>Other:</b> Three.js, GSAP, WebGL, Blender, Figma.</p>
+  </section>
 
+  <script src="main.js" defer></script>
 </body>
 </html>
